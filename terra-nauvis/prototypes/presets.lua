@@ -141,6 +141,14 @@ local function city_number(setting_key)
   error("the setting " .. s.name .. " holds " .. tostring(value) .. ", which config.lua does not list")
 end
 
+-- A version's city number: `city` when given (1.3.0: city_export below), else the setting's.
+local function city_or_setting(sp, city)
+  if city == nil then
+    return city_number(sp.city_setting)
+  end
+  return city
+end
+
 -- The climate and tile keys every Earth preset sets (climate-tiles), the same on every map and version.
 local function climate_names()
   local TL = cfg.tiles
@@ -597,8 +605,9 @@ end
 -- cliff properties and the map's ridge keys (ridge_values), from resources-enemies a version with
 -- an offshore stamp its stamp key (stamp_values), from destroyed-europe the Alien Biomes temperature's
 -- next version and, with the zone on and the city at random, the map's random pool (destroyed_values),
--- and from coast-band-fix the band-fix key where the setting acts on the map (bandfix_names).
-local function baked(map_key, v)
+-- and from coast-band-fix the band-fix key where the setting acts on the map (bandfix_names). `city`, when given, is
+-- the city number baked in place of the setting's (1.3.0: city_export below).
+local function baked(map_key, v, city)
   -- The record that serves the save's scale: the version, or its extension past a released version's list. A record's
   -- name lists run in the order of its own scales. An older version a new world never names still reads through here
   -- for the fallback check below: past its list it takes its last set, as its frozen entry does.
@@ -630,8 +639,9 @@ local function baked(map_key, v)
   end
   local sp = v.spawn
   if sp then
-    names[K.distance] = sp.distance
-    names[sp.city] = city_number(sp.city_setting)
+    -- 1.3.0: the distance to the nearest starting point (config.lua spawn_distance) over the spawn record's body
+    names[K.distance] = cfg.spawn_distance.name
+    names[sp.city] = city_or_setting(sp, city)
     names[K.spawn_lake] = sp.spawn_lake
     names[K.spawn_bias] = sp.spawn_bias
   end
@@ -774,6 +784,85 @@ for _, key in ipairs(cfg.preset_order) do
     }
   end
 end
+
+-- 1.3.0 (issue 53): the keys a preset's spawn city changes (config.lua teams), for scripts/teams.lua, which writes a
+-- chosen city over a team game surface's own keys. Per geography version with a spawn record that a preset can name
+-- (a Map type version, map_type_of, is never a world's tn_geo) and per city number, the version's names are baked
+-- with that city number as the setting would set it, by baked() and spawn_next_values(), the calls the presets above
+-- make, and every key whose value differs between two cities (presence included) is exported with each city's
+-- value, and a key a city's preset leaves out is absent from that city's values. Where Destroyed Europe's random pool
+-- exists for the map, `pool` names it and lists the cities it picks from, as spawn.lua's pool_body builds it: the
+-- served cities outside the zone.
+local zone_cities = require("prototypes.tables.destroyed").zone_cities
+
+local function pool_of(map_key, v, setting)
+  local name = cfg.destroyed and cfg.destroyed.pools[map_key]
+  if not name then
+    return nil
+  end
+  local nx = cfg.spawn_next and cfg.spawn_next.versions[v.geo_id]
+  local served = nx and nx.served or #setting.allowed_values - 1
+  local inside = {}
+  for _, value in ipairs(zone_cities[map_key] or {}) do
+    inside[value] = true
+  end
+  local list = {}
+  for i, value in ipairs(setting.allowed_values) do
+    if i > 1 and i - 1 <= served and not inside[value] then
+      list[#list + 1] = i - 1
+    end
+  end
+  return {name = name, cities = list}
+end
+
+local function city_export(map_key, v)
+  local setting = cfg.settings[v.spawn.city_setting]
+  local count = #setting.allowed_values - 1
+  local at = {}
+  for n = 0, count do
+    local names = baked(map_key, v, n)
+    merge_into(names, spawn_next_values(map_key, v, names))
+    at[n] = names
+  end
+  local varying = {}
+  for n = 0, count do
+    for _, pair in ipairs({{at[n], at[1]}, {at[1], at[n]}}) do
+      for k, value in pairs(pair[1]) do
+        if pair[2][k] ~= value then
+          varying[k] = true
+        end
+      end
+    end
+  end
+  local keys = {}
+  for k in pairs(varying) do
+    keys[#keys + 1] = k
+  end
+  table.sort(keys)
+  local cities = {}
+  for n = 1, count do
+    local values = {}
+    for _, k in ipairs(keys) do
+      values[k] = at[n][k]
+    end
+    cities[tostring(n)] = values
+  end
+  return {map = map_key, count = count, keys = keys, cities = cities, pool = pool_of(map_key, v, setting)}
+end
+
+local function export_all()
+  local out = {}
+  for _, key in ipairs(cfg.map_order) do
+    local g = cfg.geography[key]
+    for _, v in ipairs(g and g.versions or {}) do
+      if v.spawn and not v.map_type_of then
+        out[tostring(v.geo_id)] = city_export(key, v)
+      end
+    end
+  end
+  return out
+end
+data:extend({{type = "mod-data", name = cfg.teams.mod_data, data = {geographies = export_all()}}})
 
 -- A fallback's body: a number's text, or the name of the expression that folds it.
 local function fallback_body(value)

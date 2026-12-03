@@ -1576,11 +1576,59 @@ local function prepare(st)
   return true
 end
 
-local function register()
+-- 1.3.0 (issue 53): every surface's state. Nauvis keeps its own in storage.earth.bandfix, a team game surface the city
+-- service sets (scripts/teams.lua) keeps one in its record of storage.teams.surfaces, keyed by surface index, with
+-- that surface's own map, scale and city offset. The tables a state reads follow its map, scale and geography, which a
+-- team surface shares with Nauvis in every save made from a preset, so moving between them changes only the offset.
+-- These three helpers are fields of M only because the main chunk holds Lua's limit of 200 locals, and nothing outside
+-- this file calls them.
+function M.state_of(index)
   local earth = storage.earth
   local st = earth and earth.bandfix
+  if st and st.surface == index then
+    return st
+  end
+  local teams = storage.teams
+  local rec = teams and teams.surfaces and teams.surfaces[index]
+  return rec and rec.bandfix or nil
+end
+
+-- The state registration prepares first: Nauvis's, else the team surface's of the lowest index (so every peer, the
+-- host and one that just loaded the save, starts from the same state whatever the table's order).
+function M.first_state()
+  local earth = storage.earth
+  if earth and earth.bandfix then
+    return earth.bandfix
+  end
+  local teams = storage.teams
+  local best = nil
+  for index, rec in pairs(teams and teams.surfaces or {}) do
+    if rec.bandfix and (best == nil or index < best.surface) then
+      best = rec.bandfix
+    end
+  end
+  return best
+end
+
+-- Makes `st` the state the handler reads: the prepared tables stay when its map, scale and geography are the ones
+-- prepared (only the offset moves), else they are prepared for it. False when the shipped data does not serve it.
+function M.use(st)
+  if STATE and st.map == STATE.map and st.scale == STATE.scale and st.geo == STATE.geo then
+    STATE = st
+    return true
+  end
+  return prepare(st)
+end
+
+-- In on_init and on_load, and whenever a state was added, replaced or dropped while the game runs: the handler is
+-- registered exactly when storage holds a state, so a peer that loads the save registers what the host has.
+local function register()
+  local st = M.first_state()
   if st and prepare(st) then
     script.on_event(defines.events.on_chunk_generated, M.on_chunk_generated)
+  else
+    STATE = nil
+    script.on_event(defines.events.on_chunk_generated, nil)
   end
 end
 
@@ -1653,22 +1701,46 @@ function M.on_load()
   register()
 end
 
--- Returns the tiles written (the event system ignores it; the checks' probe counts it).
+-- Returns the tiles written (the event system ignores it; the checks' probe counts it). A chunk of a surface with no
+-- state of its own is left alone.
 function M.on_chunk_generated(e)
-  if STATE and e.surface.index == STATE.surface then
-    return fix_chunk(e.surface, e.position.x, e.position.y)
+  if not (STATE and e.surface.index == STATE.surface) then
+    local st = M.state_of(e.surface.index)
+    if not (st and M.use(st)) then
+      return 0
+    end
   end
-  return 0
+  return fix_chunk(e.surface, e.position.x, e.position.y)
 end
 
 -- The tiles one chunk would have written now, without writing them (the checks' recheck: 0 once the
--- handler has run on it). tools/earth_test.py reads it from a staged test copy of the mod.
+-- handler has run on it). tools/earth_test.py reads it from a staged test copy of the mod. A surface with a state of
+-- its own is planned with it, any other surface with the state in use.
 function M.pending(surface, chx, chy)
   if not STATE then
     return 0
   end
+  local st = M.state_of(surface.index)
+  if st and st ~= STATE and not M.use(st) then
+    return 0
+  end
   plan_chunk(surface, chx, chy)
   return NW
+end
+
+-- 1.3.0 (issue 53): the city service (scripts/teams.lua) wrote a city onto `surface`: its state follows the new city
+-- offset, read back as on_init reads Nauvis's. `rec` holds the surface's map id, scale and geography: storage.earth
+-- for Nauvis, the surface's record in storage.teams for a team surface. Returns the state, or false when the surface
+-- carries no band-fix key or no shipped table serves it (then its chunks are left alone).
+function M.attach(surface, rec)
+  rec.bandfix = M.state(surface, rec) or false
+  register()
+  return rec.bandfix
+end
+
+-- A team surface's record was dropped (scripts/teams.lua): the registration follows what storage holds now.
+function M.detach()
+  register()
 end
 
 -- The drift line (on_configuration_changed with changed startup settings): an Earth world keeps its key,

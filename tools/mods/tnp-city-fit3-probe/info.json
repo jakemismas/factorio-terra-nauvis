@@ -1,0 +1,8 @@
+{
+  "name": "tnp-city-fit3-probe",
+  "version": "0.2.0",
+  "title": "Gate probe: spawn cities where every team spot is solid land",
+  "author": "Jake Mismas",
+  "factorio_version": "2.1",
+  "dependencies": ["base", "? terra-nauvis", "? space-age"]
+}

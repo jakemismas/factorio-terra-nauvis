@@ -890,7 +890,8 @@ def baked_names(cfg, map_key, version, scale, city=None, ab=False):
     as presets.lua builds them from the same rows: the version's entry, start mask and coarse field,
     the map's tn_map id, the scale, the version's tn_geo id, its city offset under its own names,
     and vanilla's water-slider readers at their default-slider values; with a spawn record
-    also the distance redirect, the map's city number and the spawn lake and bias keys; from
+    also the distance redirect (from 1.3.0 the nearest-start body), the map's city number and the spawn lake and bias
+    keys; from
     climate-tiles the climate redirects, the marsh keys and the palm keys (with or without Alien
     Biomes), and with ab=True (Alien Biomes loaded, the M2 dump) the AB climate variant, the vanilla
     tile keys and the exclusion key, else the fallback climate and the marsh grass key; from
@@ -906,7 +907,9 @@ def baked_names(cfg, map_key, version, scale, city=None, ab=False):
     pen.update({w["key"]: w["value"] for w in water_slider(cfg)})
     sp = spawn_of(version)
     if sp:
-        pen.update({K["distance"]: sp["distance"], sp["city"]: city_number(cfg, version, city),
+        # 1.3.0: the nearest-start distance (config.lua spawn_distance) over the spawn record's body
+        dist = (cfg.get("spawn_distance") or {}).get("name") or sp["distance"]
+        pen.update({K["distance"]: dist, sp["city"]: city_number(cfg, version, city),
                     K["spawn_lake"]: sp["spawn_lake"], K["spawn_bias"]: sp["spawn_bias"]})
     # waterways: the hook gate on and the ford key at the map's ford set for the scale
     ww = waterways_of(rec)

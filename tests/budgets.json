@@ -1,7 +1,7 @@
 {
  "format": "tn-budgets/1",
  "note": "Measured values only, never thresholds: complexity rows from 64 px --verbose previews at seed 1000. Written by 'earth_test.py baseline'; the gate requires equality and keeps its limits outside this file.",
- "game_build": "2.1.24 build 87808",
+ "game_build": "2.1.25 build 88022",
  "rows": [
   {
    "seed": 1000,
@@ -80,25 +80,25 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 7642,
-     "unique": 4513,
-     "operations": 3716,
+     "expressions": 7640,
+     "unique": 4512,
+     "operations": 3713,
      "registers": 403,
-     "complexity": 602
+     "complexity": 604
     },
     "entity": {
-     "expressions": 9812,
-     "unique": 5393,
-     "operations": 3900,
+     "expressions": 9810,
+     "unique": 5392,
+     "operations": 3897,
      "registers": 190,
-     "complexity": 19209
+     "complexity": 19232
     },
     "tile": {
-     "expressions": 83356,
-     "unique": 52911,
-     "operations": 52273,
+     "expressions": 83361,
+     "unique": 52914,
+     "operations": 52274,
      "registers": 908,
-     "complexity": 100113
+     "complexity": 100143
     }
    }
   },
@@ -120,18 +120,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 3442,
-     "unique": 1676,
-     "operations": 1150,
+     "expressions": 3440,
+     "unique": 1675,
+     "operations": 1147,
      "registers": 95,
-     "complexity": 9993
+     "complexity": 10012
     },
     "tile": {
-     "expressions": 82228,
-     "unique": 52160,
-     "operations": 51588,
+     "expressions": 82233,
+     "unique": 52163,
+     "operations": 51589,
      "registers": 909,
-     "complexity": 98887
+     "complexity": 98917
     }
    }
   },
@@ -146,91 +146,58 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 7227,
-     "unique": 4513,
-     "operations": 4132,
+     "expressions": 7225,
+     "unique": 4512,
+     "operations": 4129,
      "registers": 404,
-     "complexity": 668
+     "complexity": 669
     },
     "entity": {
-     "expressions": 9784,
-     "unique": 5398,
-     "operations": 3942,
+     "expressions": 9782,
+     "unique": 5397,
+     "operations": 3939,
      "registers": 191,
-     "complexity": 18880
-    },
-    "tile": {
-     "expressions": 87307,
-     "unique": 55465,
-     "operations": 54833,
-     "registers": 919,
-     "complexity": 104534
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M1",
-   "preset": "terra-nauvis-europe",
-   "scale": 2,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3436,
-     "unique": 1676,
-     "operations": 1156,
-     "registers": 96,
-     "complexity": 10005
-    },
-    "tile": {
-     "expressions": 86069,
-     "unique": 54652,
-     "operations": 54084,
-     "registers": 917,
-     "complexity": 103196
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M1",
-   "preset": "terra-nauvis-europe",
-   "scale": 3,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 7227,
-     "unique": 4513,
-     "operations": 4131,
-     "registers": 404,
-     "complexity": 668
-    },
-    "entity": {
-     "expressions": 9831,
-     "unique": 5426,
-     "operations": 3951,
-     "registers": 192,
      "complexity": 18900
     },
     "tile": {
-     "expressions": 87979,
-     "unique": 55942,
-     "operations": 55318,
-     "registers": 922,
-     "complexity": 105280
+     "expressions": 87312,
+     "unique": 55468,
+     "operations": 54834,
+     "registers": 919,
+     "complexity": 104564
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M1",
+   "preset": "terra-nauvis-europe",
+   "scale": 2,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3434,
+     "unique": 1675,
+     "operations": 1153,
+     "registers": 96,
+     "complexity": 10024
+    },
+    "tile": {
+     "expressions": 86074,
+     "unique": 54655,
+     "operations": 54085,
+     "registers": 917,
+     "complexity": 103226
     }
    }
   },
@@ -242,193 +209,226 @@
    "modset": "M1",
    "preset": "terra-nauvis-europe",
    "scale": 3,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3436,
-     "unique": 1676,
-     "operations": 1156,
-     "registers": 95,
-     "complexity": 10005
-    },
-    "tile": {
-     "expressions": 86686,
-     "unique": 55082,
-     "operations": 54518,
-     "registers": 922,
-     "complexity": 103916
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M1",
-   "preset": "terra-nauvis-europe",
-   "scale": 4,
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 7227,
-     "unique": 4514,
-     "operations": 4133,
+     "expressions": 7225,
+     "unique": 4512,
+     "operations": 4128,
      "registers": 404,
-     "complexity": 668
+     "complexity": 669
     },
     "entity": {
-     "expressions": 9831,
-     "unique": 5426,
-     "operations": 3952,
-     "registers": 192,
-     "complexity": 18901
-    },
-    "tile": {
-     "expressions": 90622,
-     "unique": 57645,
-     "operations": 57015,
-     "registers": 924,
-     "complexity": 108216
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M1",
-   "preset": "terra-nauvis-europe",
-   "scale": 4,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3436,
-     "unique": 1676,
-     "operations": 1156,
-     "registers": 96,
-     "complexity": 10005
-    },
-    "tile": {
-     "expressions": 89269,
-     "unique": 56748,
-     "operations": 56178,
-     "registers": 924,
-     "complexity": 106784
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M1",
-   "preset": "terra-nauvis-europe",
-   "scale": 5,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 7227,
-     "unique": 4513,
-     "operations": 4132,
-     "registers": 404,
-     "complexity": 668
-    },
-    "entity": {
-     "expressions": 9831,
-     "unique": 5426,
-     "operations": 3952,
-     "registers": 192,
-     "complexity": 18901
-    },
-    "tile": {
-     "expressions": 90250,
-     "unique": 57410,
-     "operations": 56771,
-     "registers": 914,
-     "complexity": 107809
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M1",
-   "preset": "terra-nauvis-europe",
-   "scale": 5,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3436,
-     "unique": 1676,
-     "operations": 1156,
-     "registers": 96,
-     "complexity": 10005
-    },
-    "tile": {
-     "expressions": 88879,
-     "unique": 56513,
-     "operations": 55935,
-     "registers": 913,
-     "complexity": 106370
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M1",
-   "preset": "terra-nauvis-europe",
-   "scale": 6,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 7228,
-     "unique": 4513,
-     "operations": 4129,
-     "registers": 405,
-     "complexity": 667
-    },
-    "entity": {
-     "expressions": 9832,
-     "unique": 5426,
+     "expressions": 9829,
+     "unique": 5425,
      "operations": 3948,
      "registers": 192,
-     "complexity": 18896
+     "complexity": 18922
     },
     "tile": {
-     "expressions": 88428,
-     "unique": 56303,
-     "operations": 55664,
+     "expressions": 87984,
+     "unique": 55945,
+     "operations": 55319,
+     "registers": 922,
+     "complexity": 105310
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M1",
+   "preset": "terra-nauvis-europe",
+   "scale": 3,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3434,
+     "unique": 1675,
+     "operations": 1153,
+     "registers": 95,
+     "complexity": 10024
+    },
+    "tile": {
+     "expressions": 86691,
+     "unique": 55085,
+     "operations": 54519,
+     "registers": 922,
+     "complexity": 103946
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M1",
+   "preset": "terra-nauvis-europe",
+   "scale": 4,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 7225,
+     "unique": 4513,
+     "operations": 4130,
+     "registers": 404,
+     "complexity": 669
+    },
+    "entity": {
+     "expressions": 9829,
+     "unique": 5425,
+     "operations": 3949,
+     "registers": 192,
+     "complexity": 18923
+    },
+    "tile": {
+     "expressions": 90627,
+     "unique": 57648,
+     "operations": 57016,
+     "registers": 924,
+     "complexity": 108246
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M1",
+   "preset": "terra-nauvis-europe",
+   "scale": 4,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3434,
+     "unique": 1675,
+     "operations": 1153,
+     "registers": 96,
+     "complexity": 10024
+    },
+    "tile": {
+     "expressions": 89274,
+     "unique": 56751,
+     "operations": 56179,
+     "registers": 924,
+     "complexity": 106814
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M1",
+   "preset": "terra-nauvis-europe",
+   "scale": 5,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 7225,
+     "unique": 4512,
+     "operations": 4129,
+     "registers": 404,
+     "complexity": 669
+    },
+    "entity": {
+     "expressions": 9829,
+     "unique": 5425,
+     "operations": 3949,
+     "registers": 192,
+     "complexity": 18923
+    },
+    "tile": {
+     "expressions": 90255,
+     "unique": 57413,
+     "operations": 56772,
+     "registers": 914,
+     "complexity": 107839
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M1",
+   "preset": "terra-nauvis-europe",
+   "scale": 5,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3434,
+     "unique": 1675,
+     "operations": 1153,
+     "registers": 96,
+     "complexity": 10024
+    },
+    "tile": {
+     "expressions": 88884,
+     "unique": 56516,
+     "operations": 55936,
+     "registers": 913,
+     "complexity": 106400
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M1",
+   "preset": "terra-nauvis-europe",
+   "scale": 6,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 7226,
+     "unique": 4512,
+     "operations": 4126,
+     "registers": 405,
+     "complexity": 669
+    },
+    "entity": {
+     "expressions": 9830,
+     "unique": 5425,
+     "operations": 3945,
+     "registers": 192,
+     "complexity": 18917
+    },
+    "tile": {
+     "expressions": 88433,
+     "unique": 56306,
+     "operations": 55665,
      "registers": 912,
-     "complexity": 105853
+     "complexity": 105883
     }
    }
   },
@@ -450,18 +450,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 3436,
-     "unique": 1676,
-     "operations": 1156,
+     "expressions": 3434,
+     "unique": 1675,
+     "operations": 1153,
      "registers": 95,
-     "complexity": 10005
+     "complexity": 10024
     },
     "tile": {
-     "expressions": 87045,
-     "unique": 55388,
-     "operations": 54809,
+     "expressions": 87050,
+     "unique": 55391,
+     "operations": 54810,
      "registers": 912,
-     "complexity": 104389
+     "complexity": 104419
     }
    }
   },
@@ -476,25 +476,25 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 17846,
-     "unique": 10490,
-     "operations": 8714,
+     "expressions": 17844,
+     "unique": 10489,
+     "operations": 8711,
      "registers": 945,
-     "complexity": 1335
+     "complexity": 1336
     },
     "entity": {
-     "expressions": 22809,
-     "unique": 13196,
-     "operations": 8816,
+     "expressions": 22807,
+     "unique": 13195,
+     "operations": 8813,
      "registers": 277,
-     "complexity": 28434
+     "complexity": 28455
     },
     "tile": {
-     "expressions": 119519,
-     "unique": 76759,
-     "operations": 75305,
+     "expressions": 119524,
+     "unique": 76762,
+     "operations": 75306,
      "registers": 1126,
-     "complexity": 140027
+     "complexity": 140057
     }
    }
   },
@@ -516,18 +516,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 3860,
-     "unique": 1917,
-     "operations": 1387,
+     "expressions": 3858,
+     "unique": 1916,
+     "operations": 1384,
      "registers": 95,
-     "complexity": 10414
+     "complexity": 10433
     },
     "tile": {
-     "expressions": 116562,
-     "unique": 74716,
-     "operations": 73514,
+     "expressions": 116567,
+     "unique": 74719,
+     "operations": 73515,
      "registers": 1129,
-     "complexity": 136929
+     "complexity": 136959
     }
    }
   },
@@ -542,289 +542,289 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 16908,
-     "unique": 10490,
-     "operations": 9653,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 23204,
-     "unique": 13528,
-     "operations": 9094,
-     "registers": 278,
-     "complexity": 28485
-    },
-    "tile": {
-     "expressions": 127604,
-     "unique": 81925,
-     "operations": 80448,
-     "registers": 1128,
-     "complexity": 148940
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 2,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3854,
-     "unique": 1917,
-     "operations": 1393,
-     "registers": 96,
-     "complexity": 10428
-    },
-    "tile": {
-     "expressions": 124440,
-     "unique": 79775,
-     "operations": 78545,
-     "registers": 1129,
-     "complexity": 145636
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 3,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16908,
-     "unique": 10490,
-     "operations": 9652,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 23377,
-     "unique": 13634,
-     "operations": 9133,
-     "registers": 278,
-     "complexity": 28568
-    },
-    "tile": {
-     "expressions": 129481,
-     "unique": 83263,
-     "operations": 81728,
-     "registers": 1117,
-     "complexity": 150988
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 3,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3854,
-     "unique": 1917,
-     "operations": 1393,
-     "registers": 95,
-     "complexity": 10428
-    },
-    "tile": {
-     "expressions": 126182,
-     "unique": 81016,
-     "operations": 79728,
-     "registers": 1118,
-     "complexity": 147572
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 4,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16908,
-     "unique": 10491,
-     "operations": 9654,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 23503,
-     "unique": 13711,
-     "operations": 9164,
-     "registers": 278,
-     "complexity": 28632
-    },
-    "tile": {
-     "expressions": 132343,
-     "unique": 85098,
-     "operations": 83502,
-     "registers": 1124,
-     "complexity": 154045
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 4,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3854,
-     "unique": 1917,
-     "operations": 1393,
-     "registers": 96,
-     "complexity": 10428
-    },
-    "tile": {
-     "expressions": 128890,
-     "unique": 82771,
-     "operations": 81420,
-     "registers": 1120,
-     "complexity": 150476
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 5,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16908,
-     "unique": 10490,
-     "operations": 9653,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 23587,
-     "unique": 13763,
-     "operations": 9184,
-     "registers": 278,
-     "complexity": 28675
-    },
-    "tile": {
-     "expressions": 132147,
-     "unique": 85039,
-     "operations": 83373,
-     "registers": 1117,
-     "complexity": 153783
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 5,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3854,
-     "unique": 1917,
-     "operations": 1393,
-     "registers": 96,
-     "complexity": 10428
-    },
-    "tile": {
-     "expressions": 128592,
-     "unique": 82665,
-     "operations": 81247,
-     "registers": 1116,
-     "complexity": 150123
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M1",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 6,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16909,
-     "unique": 10490,
+     "expressions": 16906,
+     "unique": 10489,
      "operations": 9650,
-     "registers": 947,
-     "complexity": 1483
+     "registers": 946,
+     "complexity": 1485
     },
     "entity": {
-     "expressions": 23677,
-     "unique": 13816,
-     "operations": 9200,
+     "expressions": 23202,
+     "unique": 13527,
+     "operations": 9091,
      "registers": 278,
-     "complexity": 28712
+     "complexity": 28505
     },
     "tile": {
-     "expressions": 131178,
-     "unique": 84483,
-     "operations": 82765,
+     "expressions": 127609,
+     "unique": 81928,
+     "operations": 80449,
+     "registers": 1128,
+     "complexity": 148970
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 2,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3852,
+     "unique": 1916,
+     "operations": 1390,
+     "registers": 96,
+     "complexity": 10447
+    },
+    "tile": {
+     "expressions": 124445,
+     "unique": 79778,
+     "operations": 78546,
+     "registers": 1129,
+     "complexity": 145666
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 3,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16906,
+     "unique": 10489,
+     "operations": 9649,
+     "registers": 946,
+     "complexity": 1485
+    },
+    "entity": {
+     "expressions": 23375,
+     "unique": 13633,
+     "operations": 9130,
+     "registers": 278,
+     "complexity": 28589
+    },
+    "tile": {
+     "expressions": 129486,
+     "unique": 83266,
+     "operations": 81729,
+     "registers": 1117,
+     "complexity": 151018
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 3,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3852,
+     "unique": 1916,
+     "operations": 1390,
+     "registers": 95,
+     "complexity": 10447
+    },
+    "tile": {
+     "expressions": 126187,
+     "unique": 81019,
+     "operations": 79729,
+     "registers": 1118,
+     "complexity": 147602
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 4,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16906,
+     "unique": 10490,
+     "operations": 9651,
+     "registers": 946,
+     "complexity": 1485
+    },
+    "entity": {
+     "expressions": 23501,
+     "unique": 13710,
+     "operations": 9161,
+     "registers": 278,
+     "complexity": 28653
+    },
+    "tile": {
+     "expressions": 132348,
+     "unique": 85101,
+     "operations": 83503,
+     "registers": 1124,
+     "complexity": 154075
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 4,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3852,
+     "unique": 1916,
+     "operations": 1390,
+     "registers": 96,
+     "complexity": 10447
+    },
+    "tile": {
+     "expressions": 128895,
+     "unique": 82774,
+     "operations": 81421,
+     "registers": 1120,
+     "complexity": 150506
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 5,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16906,
+     "unique": 10489,
+     "operations": 9650,
+     "registers": 946,
+     "complexity": 1485
+    },
+    "entity": {
+     "expressions": 23585,
+     "unique": 13762,
+     "operations": 9181,
+     "registers": 278,
+     "complexity": 28695
+    },
+    "tile": {
+     "expressions": 132152,
+     "unique": 85042,
+     "operations": 83374,
+     "registers": 1117,
+     "complexity": 153813
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 5,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3852,
+     "unique": 1916,
+     "operations": 1390,
+     "registers": 96,
+     "complexity": 10447
+    },
+    "tile": {
+     "expressions": 128597,
+     "unique": 82668,
+     "operations": 81248,
+     "registers": 1116,
+     "complexity": 150153
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M1",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 6,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16907,
+     "unique": 10489,
+     "operations": 9647,
+     "registers": 947,
+     "complexity": 1484
+    },
+    "entity": {
+     "expressions": 23675,
+     "unique": 13815,
+     "operations": 9197,
+     "registers": 278,
+     "complexity": 28732
+    },
+    "tile": {
+     "expressions": 131183,
+     "unique": 84486,
+     "operations": 82766,
      "registers": 1114,
-     "complexity": 152666
+     "complexity": 152696
     }
    }
   },
@@ -846,18 +846,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 3854,
-     "unique": 1917,
-     "operations": 1393,
+     "expressions": 3852,
+     "unique": 1916,
+     "operations": 1390,
      "registers": 95,
-     "complexity": 10428
+     "complexity": 10447
     },
     "tile": {
-     "expressions": 127611,
-     "unique": 82090,
-     "operations": 80617,
+     "expressions": 127616,
+     "unique": 82093,
+     "operations": 80618,
      "registers": 1108,
-     "complexity": 148978
+     "complexity": 149008
     }
    }
   },
@@ -872,25 +872,25 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 13576,
-     "unique": 8022,
-     "operations": 6591,
+     "expressions": 13574,
+     "unique": 8021,
+     "operations": 6588,
      "registers": 723,
-     "complexity": 1028
+     "complexity": 1029
     },
     "entity": {
-     "expressions": 19235,
-     "unique": 11027,
-     "operations": 7405,
+     "expressions": 19233,
+     "unique": 11026,
+     "operations": 7402,
      "registers": 247,
-     "complexity": 25891
+     "complexity": 25914
     },
     "tile": {
-     "expressions": 111421,
-     "unique": 71046,
-     "operations": 69752,
+     "expressions": 111426,
+     "unique": 71049,
+     "operations": 69753,
      "registers": 1002,
-     "complexity": 130857
+     "complexity": 130887
     }
    }
   },
@@ -912,18 +912,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 3799,
-     "unique": 1876,
-     "operations": 1284,
+     "expressions": 3797,
+     "unique": 1875,
+     "operations": 1281,
      "registers": 95,
-     "complexity": 10233
+     "complexity": 10252
     },
     "tile": {
-     "expressions": 108914,
-     "unique": 69348,
-     "operations": 68250,
+     "expressions": 108919,
+     "unique": 69351,
+     "operations": 68251,
      "registers": 1002,
-     "complexity": 128235
+     "complexity": 128265
     }
    }
   },
@@ -938,289 +938,289 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7289,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 19481,
-     "unique": 11250,
-     "operations": 7609,
-     "registers": 248,
-     "complexity": 25796
-    },
-    "tile": {
-     "expressions": 120692,
-     "unique": 76919,
-     "operations": 75609,
-     "registers": 1002,
-     "complexity": 141036
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 2,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3793,
-     "unique": 1876,
-     "operations": 1290,
-     "registers": 96,
-     "complexity": 10245
-    },
-    "tile": {
-     "expressions": 118006,
-     "unique": 75124,
-     "operations": 74008,
-     "registers": 1002,
-     "complexity": 138234
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 3,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7288,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 19654,
-     "unique": 11356,
-     "operations": 7648,
-     "registers": 248,
-     "complexity": 25880
-    },
-    "tile": {
-     "expressions": 121278,
-     "unique": 77452,
-     "operations": 76105,
-     "registers": 1001,
-     "complexity": 141721
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 3,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3793,
-     "unique": 1876,
-     "operations": 1290,
-     "registers": 95,
-     "complexity": 10245
-    },
-    "tile": {
-     "expressions": 118477,
-     "unique": 75573,
-     "operations": 74415,
-     "registers": 1001,
-     "complexity": 138824
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 4,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7290,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 19780,
-     "unique": 11433,
-     "operations": 7679,
-     "registers": 248,
-     "complexity": 25945
-    },
-    "tile": {
-     "expressions": 127197,
-     "unique": 81217,
-     "operations": 79819,
-     "registers": 1008,
-     "complexity": 148151
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 4,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3793,
-     "unique": 1876,
-     "operations": 1290,
-     "registers": 96,
-     "complexity": 10245
-    },
-    "tile": {
-     "expressions": 124262,
-     "unique": 79265,
-     "operations": 78058,
-     "registers": 1008,
-     "complexity": 145121
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 5,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7289,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 19822,
-     "unique": 11459,
-     "operations": 7689,
-     "registers": 248,
-     "complexity": 25965
-    },
-    "tile": {
-     "expressions": 126111,
-     "unique": 80594,
-     "operations": 79146,
-     "registers": 1000,
-     "complexity": 146947
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 5,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 3793,
-     "unique": 1876,
-     "operations": 1290,
-     "registers": 96,
-     "complexity": 10245
-    },
-    "tile": {
-     "expressions": 123158,
-     "unique": 78641,
-     "operations": 77384,
-     "registers": 1000,
-     "complexity": 143908
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M1",
-   "preset": "terra-nauvis-old-world",
-   "scale": 6,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12880,
-     "unique": 8022,
+     "expressions": 12877,
+     "unique": 8021,
      "operations": 7286,
-     "registers": 725,
-     "complexity": 1138
+     "registers": 724,
+     "complexity": 1140
     },
     "entity": {
-     "expressions": 19912,
-     "unique": 11512,
-     "operations": 7705,
+     "expressions": 19479,
+     "unique": 11249,
+     "operations": 7606,
      "registers": 248,
-     "complexity": 26002
+     "complexity": 25818
     },
     "tile": {
-     "expressions": 123612,
-     "unique": 79103,
-     "operations": 77614,
+     "expressions": 120697,
+     "unique": 76922,
+     "operations": 75610,
+     "registers": 1002,
+     "complexity": 141066
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 2,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3791,
+     "unique": 1875,
+     "operations": 1287,
+     "registers": 96,
+     "complexity": 10264
+    },
+    "tile": {
+     "expressions": 118011,
+     "unique": 75127,
+     "operations": 74009,
+     "registers": 1002,
+     "complexity": 138264
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 3,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12877,
+     "unique": 8021,
+     "operations": 7285,
+     "registers": 724,
+     "complexity": 1140
+    },
+    "entity": {
+     "expressions": 19652,
+     "unique": 11355,
+     "operations": 7645,
+     "registers": 248,
+     "complexity": 25901
+    },
+    "tile": {
+     "expressions": 121283,
+     "unique": 77455,
+     "operations": 76106,
+     "registers": 1001,
+     "complexity": 141751
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 3,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3791,
+     "unique": 1875,
+     "operations": 1287,
+     "registers": 95,
+     "complexity": 10264
+    },
+    "tile": {
+     "expressions": 118482,
+     "unique": 75576,
+     "operations": 74416,
+     "registers": 1001,
+     "complexity": 138854
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 4,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12877,
+     "unique": 8021,
+     "operations": 7287,
+     "registers": 724,
+     "complexity": 1140
+    },
+    "entity": {
+     "expressions": 19778,
+     "unique": 11432,
+     "operations": 7676,
+     "registers": 248,
+     "complexity": 25966
+    },
+    "tile": {
+     "expressions": 127202,
+     "unique": 81220,
+     "operations": 79820,
+     "registers": 1008,
+     "complexity": 148181
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 4,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3791,
+     "unique": 1875,
+     "operations": 1287,
+     "registers": 96,
+     "complexity": 10264
+    },
+    "tile": {
+     "expressions": 124267,
+     "unique": 79268,
+     "operations": 78059,
+     "registers": 1008,
+     "complexity": 145151
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 5,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12877,
+     "unique": 8021,
+     "operations": 7286,
+     "registers": 724,
+     "complexity": 1140
+    },
+    "entity": {
+     "expressions": 19820,
+     "unique": 11458,
+     "operations": 7686,
+     "registers": 248,
+     "complexity": 25988
+    },
+    "tile": {
+     "expressions": 126116,
+     "unique": 80597,
+     "operations": 79147,
      "registers": 1000,
-     "complexity": 144208
+     "complexity": 146977
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 5,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 3791,
+     "unique": 1875,
+     "operations": 1287,
+     "registers": 96,
+     "complexity": 10264
+    },
+    "tile": {
+     "expressions": 123163,
+     "unique": 78644,
+     "operations": 77385,
+     "registers": 1000,
+     "complexity": 143938
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M1",
+   "preset": "terra-nauvis-old-world",
+   "scale": 6,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12878,
+     "unique": 8021,
+     "operations": 7283,
+     "registers": 725,
+     "complexity": 1139
+    },
+    "entity": {
+     "expressions": 19910,
+     "unique": 11511,
+     "operations": 7702,
+     "registers": 248,
+     "complexity": 26025
+    },
+    "tile": {
+     "expressions": 123617,
+     "unique": 79106,
+     "operations": 77615,
+     "registers": 1000,
+     "complexity": 144238
     }
    }
   },
@@ -1242,18 +1242,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 3793,
-     "unique": 1876,
-     "operations": 1290,
+     "expressions": 3791,
+     "unique": 1875,
+     "operations": 1287,
      "registers": 95,
-     "complexity": 10245
+     "complexity": 10264
     },
     "tile": {
-     "expressions": 120647,
-     "unique": 77129,
-     "operations": 75830,
+     "expressions": 120652,
+     "unique": 77132,
+     "operations": 75831,
      "registers": 1000,
-     "complexity": 141141
+     "complexity": 141171
     }
    }
   },
@@ -1301,25 +1301,25 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 7642,
-     "unique": 4513,
-     "operations": 3716,
+     "expressions": 7640,
+     "unique": 4512,
+     "operations": 3713,
      "registers": 403,
-     "complexity": 602
+     "complexity": 604
     },
     "entity": {
-     "expressions": 18022,
-     "unique": 9633,
-     "operations": 7470,
+     "expressions": 18020,
+     "unique": 9632,
+     "operations": 7467,
      "registers": 275,
-     "complexity": 37269
+     "complexity": 37292
     },
     "tile": {
-     "expressions": 91384,
-     "unique": 56789,
-     "operations": 55562,
+     "expressions": 91389,
+     "unique": 56792,
+     "operations": 55563,
      "registers": 1066,
-     "complexity": 116355
+     "complexity": 116385
     }
    }
   },
@@ -1341,18 +1341,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 14444,
-     "unique": 7689,
-     "operations": 6174,
+     "expressions": 14442,
+     "unique": 7688,
+     "operations": 6171,
      "registers": 212,
-     "complexity": 30958
+     "complexity": 30977
     },
     "tile": {
-     "expressions": 88682,
-     "unique": 55042,
-     "operations": 54052,
+     "expressions": 88687,
+     "unique": 55045,
+     "operations": 54053,
      "registers": 1067,
-     "complexity": 113250
+     "complexity": 113280
     }
    }
   },
@@ -1367,91 +1367,58 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 7227,
-     "unique": 4513,
-     "operations": 4132,
+     "expressions": 7225,
+     "unique": 4512,
+     "operations": 4129,
      "registers": 404,
-     "complexity": 668
+     "complexity": 669
     },
     "entity": {
-     "expressions": 17992,
-     "unique": 9638,
-     "operations": 7514,
+     "expressions": 17990,
+     "unique": 9637,
+     "operations": 7511,
      "registers": 275,
-     "complexity": 36944
-    },
-    "tile": {
-     "expressions": 95334,
-     "unique": 59344,
-     "operations": 58125,
-     "registers": 1077,
-     "complexity": 120780
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M2",
-   "preset": "terra-nauvis-europe",
-   "scale": 2,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 14432,
-     "unique": 7689,
-     "operations": 6187,
-     "registers": 210,
-     "complexity": 30983
-    },
-    "tile": {
-     "expressions": 92524,
-     "unique": 57534,
-     "operations": 56549,
-     "registers": 1074,
-     "complexity": 117559
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M2",
-   "preset": "terra-nauvis-europe",
-   "scale": 3,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 7227,
-     "unique": 4513,
-     "operations": 4131,
-     "registers": 404,
-     "complexity": 668
-    },
-    "entity": {
-     "expressions": 18039,
-     "unique": 9666,
-     "operations": 7523,
-     "registers": 276,
      "complexity": 36964
     },
     "tile": {
-     "expressions": 96006,
-     "unique": 59814,
-     "operations": 58603,
-     "registers": 1080,
-     "complexity": 121519
+     "expressions": 95339,
+     "unique": 59347,
+     "operations": 58126,
+     "registers": 1077,
+     "complexity": 120810
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M2",
+   "preset": "terra-nauvis-europe",
+   "scale": 2,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 14430,
+     "unique": 7688,
+     "operations": 6184,
+     "registers": 210,
+     "complexity": 31002
+    },
+    "tile": {
+     "expressions": 92529,
+     "unique": 57537,
+     "operations": 56550,
+     "registers": 1074,
+     "complexity": 117589
     }
    }
   },
@@ -1463,193 +1430,226 @@
    "modset": "M2",
    "preset": "terra-nauvis-europe",
    "scale": 3,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 14432,
-     "unique": 7689,
-     "operations": 6187,
-     "registers": 211,
-     "complexity": 30983
-    },
-    "tile": {
-     "expressions": 93141,
-     "unique": 57959,
-     "operations": 56977,
-     "registers": 1080,
-     "complexity": 118273
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M2",
-   "preset": "terra-nauvis-europe",
-   "scale": 4,
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 7227,
-     "unique": 4514,
-     "operations": 4133,
+     "expressions": 7225,
+     "unique": 4512,
+     "operations": 4128,
      "registers": 404,
-     "complexity": 668
+     "complexity": 669
     },
     "entity": {
-     "expressions": 18039,
-     "unique": 9666,
-     "operations": 7524,
-     "registers": 276,
-     "complexity": 36965
-    },
-    "tile": {
-     "expressions": 98649,
-     "unique": 61518,
-     "operations": 60301,
-     "registers": 1082,
-     "complexity": 124456
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M2",
-   "preset": "terra-nauvis-europe",
-   "scale": 4,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 14432,
-     "unique": 7689,
-     "operations": 6187,
-     "registers": 212,
-     "complexity": 30983
-    },
-    "tile": {
-     "expressions": 95724,
-     "unique": 59631,
-     "operations": 58643,
-     "registers": 1081,
-     "complexity": 121147
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M2",
-   "preset": "terra-nauvis-europe",
-   "scale": 5,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 7227,
-     "unique": 4513,
-     "operations": 4132,
-     "registers": 404,
-     "complexity": 668
-    },
-    "entity": {
-     "expressions": 18039,
-     "unique": 9666,
-     "operations": 7525,
-     "registers": 275,
-     "complexity": 36966
-    },
-    "tile": {
-     "expressions": 98277,
-     "unique": 61286,
-     "operations": 60060,
-     "registers": 1072,
-     "complexity": 124052
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M2",
-   "preset": "terra-nauvis-europe",
-   "scale": 5,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 14432,
-     "unique": 7689,
-     "operations": 6188,
-     "registers": 210,
-     "complexity": 30984
-    },
-    "tile": {
-     "expressions": 95334,
-     "unique": 59393,
-     "operations": 58397,
-     "registers": 1071,
-     "complexity": 120730
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "europe",
-   "modset": "M2",
-   "preset": "terra-nauvis-europe",
-   "scale": 6,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 7228,
-     "unique": 4513,
-     "operations": 4129,
-     "registers": 405,
-     "complexity": 667
-    },
-    "entity": {
-     "expressions": 18040,
-     "unique": 9666,
+     "expressions": 18037,
+     "unique": 9665,
      "operations": 7520,
-     "registers": 275,
-     "complexity": 36960
+     "registers": 276,
+     "complexity": 36986
     },
     "tile": {
-     "expressions": 96455,
-     "unique": 60184,
-     "operations": 58958,
+     "expressions": 96011,
+     "unique": 59817,
+     "operations": 58604,
+     "registers": 1080,
+     "complexity": 121549
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M2",
+   "preset": "terra-nauvis-europe",
+   "scale": 3,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 14430,
+     "unique": 7688,
+     "operations": 6184,
+     "registers": 211,
+     "complexity": 31002
+    },
+    "tile": {
+     "expressions": 93146,
+     "unique": 57962,
+     "operations": 56978,
+     "registers": 1080,
+     "complexity": 118303
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M2",
+   "preset": "terra-nauvis-europe",
+   "scale": 4,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 7225,
+     "unique": 4513,
+     "operations": 4130,
+     "registers": 404,
+     "complexity": 669
+    },
+    "entity": {
+     "expressions": 18037,
+     "unique": 9665,
+     "operations": 7521,
+     "registers": 276,
+     "complexity": 36987
+    },
+    "tile": {
+     "expressions": 98654,
+     "unique": 61521,
+     "operations": 60302,
+     "registers": 1082,
+     "complexity": 124486
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M2",
+   "preset": "terra-nauvis-europe",
+   "scale": 4,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 14430,
+     "unique": 7688,
+     "operations": 6184,
+     "registers": 212,
+     "complexity": 31002
+    },
+    "tile": {
+     "expressions": 95729,
+     "unique": 59634,
+     "operations": 58644,
+     "registers": 1081,
+     "complexity": 121177
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M2",
+   "preset": "terra-nauvis-europe",
+   "scale": 5,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 7225,
+     "unique": 4512,
+     "operations": 4129,
+     "registers": 404,
+     "complexity": 669
+    },
+    "entity": {
+     "expressions": 18037,
+     "unique": 9665,
+     "operations": 7522,
+     "registers": 275,
+     "complexity": 36988
+    },
+    "tile": {
+     "expressions": 98282,
+     "unique": 61289,
+     "operations": 60061,
+     "registers": 1072,
+     "complexity": 124082
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M2",
+   "preset": "terra-nauvis-europe",
+   "scale": 5,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 14430,
+     "unique": 7688,
+     "operations": 6185,
+     "registers": 210,
+     "complexity": 31003
+    },
+    "tile": {
+     "expressions": 95339,
+     "unique": 59396,
+     "operations": 58398,
+     "registers": 1071,
+     "complexity": 120760
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "europe",
+   "modset": "M2",
+   "preset": "terra-nauvis-europe",
+   "scale": 6,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 7226,
+     "unique": 4512,
+     "operations": 4126,
+     "registers": 405,
+     "complexity": 669
+    },
+    "entity": {
+     "expressions": 18038,
+     "unique": 9665,
+     "operations": 7517,
+     "registers": 275,
+     "complexity": 36981
+    },
+    "tile": {
+     "expressions": 96460,
+     "unique": 60187,
+     "operations": 58959,
      "registers": 1070,
-     "complexity": 122101
+     "complexity": 122131
     }
    }
   },
@@ -1671,18 +1671,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 14432,
-     "unique": 7689,
-     "operations": 6187,
+     "expressions": 14430,
+     "unique": 7688,
+     "operations": 6184,
      "registers": 210,
-     "complexity": 30983
+     "complexity": 31002
     },
     "tile": {
-     "expressions": 93500,
-     "unique": 58274,
-     "operations": 57277,
+     "expressions": 93505,
+     "unique": 58277,
+     "operations": 57278,
      "registers": 1070,
-     "complexity": 118755
+     "complexity": 118785
     }
    }
   },
@@ -1697,25 +1697,25 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 17846,
-     "unique": 10490,
-     "operations": 8714,
+     "expressions": 17844,
+     "unique": 10489,
+     "operations": 8711,
      "registers": 945,
-     "complexity": 1335
+     "complexity": 1336
     },
     "entity": {
-     "expressions": 32491,
-     "unique": 18272,
-     "operations": 13182,
+     "expressions": 32489,
+     "unique": 18271,
+     "operations": 13179,
      "registers": 376,
-     "complexity": 48016
+     "complexity": 48037
     },
     "tile": {
-     "expressions": 132483,
-     "unique": 83411,
-     "operations": 81398,
+     "expressions": 132488,
+     "unique": 83414,
+     "operations": 81399,
      "registers": 1283,
-     "complexity": 161814
+     "complexity": 161844
     }
    }
   },
@@ -1737,18 +1737,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 21577,
-     "unique": 12097,
-     "operations": 10122,
+     "expressions": 21575,
+     "unique": 12096,
+     "operations": 10119,
      "registers": 225,
-     "complexity": 37872
+     "complexity": 37891
     },
     "tile": {
-     "expressions": 126287,
-     "unique": 79291,
-     "operations": 77883,
+     "expressions": 126292,
+     "unique": 79294,
+     "operations": 77884,
      "registers": 1286,
-     "complexity": 155339
+     "complexity": 155369
     }
    }
   },
@@ -1763,289 +1763,289 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 16908,
-     "unique": 10490,
-     "operations": 9653,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 32884,
-     "unique": 18604,
-     "operations": 13462,
-     "registers": 376,
-     "complexity": 48071
-    },
-    "tile": {
-     "expressions": 140567,
-     "unique": 88574,
-     "operations": 86540,
-     "registers": 1285,
-     "complexity": 170727
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 2,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 21565,
-     "unique": 12097,
-     "operations": 10135,
-     "registers": 223,
-     "complexity": 37899
-    },
-    "tile": {
-     "expressions": 134166,
-     "unique": 84346,
-     "operations": 82910,
-     "registers": 1286,
-     "complexity": 164041
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 3,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16908,
-     "unique": 10490,
-     "operations": 9652,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 33057,
-     "unique": 18710,
-     "operations": 13501,
-     "registers": 377,
-     "complexity": 48154
-    },
-    "tile": {
-     "expressions": 142444,
-     "unique": 89908,
-     "operations": 87816,
-     "registers": 1274,
-     "complexity": 172771
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 3,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 21565,
-     "unique": 12097,
-     "operations": 10135,
-     "registers": 224,
-     "complexity": 37899
-    },
-    "tile": {
-     "expressions": 135908,
-     "unique": 85584,
-     "operations": 84090,
-     "registers": 1274,
-     "complexity": 165974
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 4,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16908,
-     "unique": 10491,
-     "operations": 9654,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 33183,
-     "unique": 18787,
-     "operations": 13532,
-     "registers": 377,
-     "complexity": 48218
-    },
-    "tile": {
-     "expressions": 145306,
-     "unique": 91738,
-     "operations": 89584,
-     "registers": 1281,
-     "complexity": 175822
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 4,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 21565,
-     "unique": 12097,
-     "operations": 10135,
-     "registers": 225,
-     "complexity": 37899
-    },
-    "tile": {
-     "expressions": 138616,
-     "unique": 87335,
-     "operations": 85780,
-     "registers": 1276,
-     "complexity": 168876
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 5,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16908,
-     "unique": 10490,
-     "operations": 9653,
-     "registers": 946,
-     "complexity": 1483
-    },
-    "entity": {
-     "expressions": 33267,
-     "unique": 18839,
-     "operations": 13552,
-     "registers": 377,
-     "complexity": 48261
-    },
-    "tile": {
-     "expressions": 145110,
-     "unique": 91686,
-     "operations": 89462,
-     "registers": 1274,
-     "complexity": 175567
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 5,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 21565,
-     "unique": 12097,
-     "operations": 10135,
-     "registers": 224,
-     "complexity": 37899
-    },
-    "tile": {
-     "expressions": 138318,
-     "unique": 87231,
-     "operations": 85608,
-     "registers": 1273,
-     "complexity": 168524
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "atlantic",
-   "modset": "M2",
-   "preset": "terra-nauvis-atlantic",
-   "scale": 6,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 16909,
-     "unique": 10490,
+     "expressions": 16906,
+     "unique": 10489,
      "operations": 9650,
-     "registers": 947,
-     "complexity": 1483
+     "registers": 946,
+     "complexity": 1485
     },
     "entity": {
-     "expressions": 33357,
-     "unique": 18892,
-     "operations": 13568,
+     "expressions": 32882,
+     "unique": 18603,
+     "operations": 13459,
      "registers": 376,
-     "complexity": 48298
+     "complexity": 48091
     },
     "tile": {
-     "expressions": 144141,
-     "unique": 91128,
-     "operations": 88854,
+     "expressions": 140572,
+     "unique": 88577,
+     "operations": 86541,
+     "registers": 1285,
+     "complexity": 170757
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 2,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 21563,
+     "unique": 12096,
+     "operations": 10132,
+     "registers": 223,
+     "complexity": 37918
+    },
+    "tile": {
+     "expressions": 134171,
+     "unique": 84349,
+     "operations": 82911,
+     "registers": 1286,
+     "complexity": 164071
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 3,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16906,
+     "unique": 10489,
+     "operations": 9649,
+     "registers": 946,
+     "complexity": 1485
+    },
+    "entity": {
+     "expressions": 33055,
+     "unique": 18709,
+     "operations": 13498,
+     "registers": 377,
+     "complexity": 48175
+    },
+    "tile": {
+     "expressions": 142449,
+     "unique": 89911,
+     "operations": 87817,
+     "registers": 1274,
+     "complexity": 172801
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 3,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 21563,
+     "unique": 12096,
+     "operations": 10132,
+     "registers": 224,
+     "complexity": 37918
+    },
+    "tile": {
+     "expressions": 135913,
+     "unique": 85587,
+     "operations": 84091,
+     "registers": 1274,
+     "complexity": 166004
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 4,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16906,
+     "unique": 10490,
+     "operations": 9651,
+     "registers": 946,
+     "complexity": 1485
+    },
+    "entity": {
+     "expressions": 33181,
+     "unique": 18786,
+     "operations": 13529,
+     "registers": 377,
+     "complexity": 48239
+    },
+    "tile": {
+     "expressions": 145311,
+     "unique": 91741,
+     "operations": 89585,
+     "registers": 1281,
+     "complexity": 175852
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 4,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 21563,
+     "unique": 12096,
+     "operations": 10132,
+     "registers": 225,
+     "complexity": 37918
+    },
+    "tile": {
+     "expressions": 138621,
+     "unique": 87338,
+     "operations": 85781,
+     "registers": 1276,
+     "complexity": 168906
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 5,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16906,
+     "unique": 10489,
+     "operations": 9650,
+     "registers": 946,
+     "complexity": 1485
+    },
+    "entity": {
+     "expressions": 33265,
+     "unique": 18838,
+     "operations": 13549,
+     "registers": 377,
+     "complexity": 48281
+    },
+    "tile": {
+     "expressions": 145115,
+     "unique": 91689,
+     "operations": 89463,
+     "registers": 1274,
+     "complexity": 175597
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 5,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 21563,
+     "unique": 12096,
+     "operations": 10132,
+     "registers": 224,
+     "complexity": 37918
+    },
+    "tile": {
+     "expressions": 138323,
+     "unique": 87234,
+     "operations": 85609,
+     "registers": 1273,
+     "complexity": 168554
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "atlantic",
+   "modset": "M2",
+   "preset": "terra-nauvis-atlantic",
+   "scale": 6,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 16907,
+     "unique": 10489,
+     "operations": 9647,
+     "registers": 947,
+     "complexity": 1484
+    },
+    "entity": {
+     "expressions": 33355,
+     "unique": 18891,
+     "operations": 13565,
+     "registers": 376,
+     "complexity": 48318
+    },
+    "tile": {
+     "expressions": 144146,
+     "unique": 91131,
+     "operations": 88855,
      "registers": 1271,
-     "complexity": 174450
+     "complexity": 174480
     }
    }
   },
@@ -2067,18 +2067,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 21565,
-     "unique": 12097,
-     "operations": 10135,
+     "expressions": 21563,
+     "unique": 12096,
+     "operations": 10132,
      "registers": 223,
-     "complexity": 37899
+     "complexity": 37918
     },
     "tile": {
-     "expressions": 137337,
-     "unique": 86658,
-     "operations": 84979,
+     "expressions": 137342,
+     "unique": 86661,
+     "operations": 84980,
      "registers": 1265,
-     "complexity": 167380
+     "complexity": 167410
     }
    }
   },
@@ -2093,25 +2093,25 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 13576,
-     "unique": 8022,
-     "operations": 6591,
+     "expressions": 13574,
+     "unique": 8021,
+     "operations": 6588,
      "registers": 723,
-     "complexity": 1028
+     "complexity": 1029
     },
     "entity": {
-     "expressions": 28335,
-     "unique": 15774,
-     "operations": 11451,
+     "expressions": 28333,
+     "unique": 15773,
+     "operations": 11448,
      "registers": 338,
-     "complexity": 44860
+     "complexity": 44883
     },
     "tile": {
-     "expressions": 122814,
-     "unique": 76825,
-     "operations": 74983,
+     "expressions": 122819,
+     "unique": 76828,
+     "operations": 74984,
      "registers": 1159,
-     "complexity": 150726
+     "complexity": 150756
     }
    }
   },
@@ -2133,18 +2133,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 19707,
-     "unique": 10921,
-     "operations": 9041,
+     "expressions": 19705,
+     "unique": 10920,
+     "operations": 9038,
      "registers": 219,
-     "complexity": 36016
+     "complexity": 36035
     },
     "tile": {
-     "expressions": 117745,
-     "unique": 73488,
-     "operations": 72124,
+     "expressions": 117750,
+     "unique": 73491,
+     "operations": 72125,
      "registers": 1159,
-     "complexity": 145340
+     "complexity": 145370
     }
    }
   },
@@ -2159,289 +2159,289 @@
    "toggles": "on",
    "programs": {
     "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7289,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 28579,
-     "unique": 15997,
-     "operations": 11657,
-     "registers": 338,
-     "complexity": 44769
-    },
-    "tile": {
-     "expressions": 132084,
-     "unique": 82706,
-     "operations": 80850,
-     "registers": 1159,
-     "complexity": 160916
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 2,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 19695,
-     "unique": 10921,
-     "operations": 9054,
-     "registers": 217,
-     "complexity": 36041
-    },
-    "tile": {
-     "expressions": 126838,
-     "unique": 79270,
-     "operations": 77888,
-     "registers": 1159,
-     "complexity": 155344
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 3,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7288,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 28752,
-     "unique": 16103,
-     "operations": 11696,
-     "registers": 339,
-     "complexity": 44853
-    },
-    "tile": {
-     "expressions": 132670,
-     "unique": 83233,
-     "operations": 81340,
-     "registers": 1158,
-     "complexity": 161595
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 3,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 19695,
-     "unique": 10921,
-     "operations": 9054,
-     "registers": 218,
-     "complexity": 36041
-    },
-    "tile": {
-     "expressions": 127309,
-     "unique": 79717,
-     "operations": 78292,
-     "registers": 1158,
-     "complexity": 155931
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 4,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7290,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 28878,
-     "unique": 16180,
-     "operations": 11727,
-     "registers": 339,
-     "complexity": 44918
-    },
-    "tile": {
-     "expressions": 138589,
-     "unique": 86990,
-     "operations": 85046,
-     "registers": 1165,
-     "complexity": 168017
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 4,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 19695,
-     "unique": 10921,
-     "operations": 9054,
-     "registers": 219,
-     "complexity": 36041
-    },
-    "tile": {
-     "expressions": 133094,
-     "unique": 83401,
-     "operations": 81929,
-     "registers": 1165,
-     "complexity": 162222
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 5,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12879,
-     "unique": 8022,
-     "operations": 7289,
-     "registers": 724,
-     "complexity": 1138
-    },
-    "entity": {
-     "expressions": 28920,
-     "unique": 16206,
-     "operations": 11737,
-     "registers": 339,
-     "complexity": 44938
-    },
-    "tile": {
-     "expressions": 137503,
-     "unique": 86382,
-     "operations": 84388,
-     "registers": 1157,
-     "complexity": 166828
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 5,
-   "toggles": "off",
-   "programs": {
-    "cliff": {
-     "expressions": 19,
-     "unique": 17,
-     "operations": 2,
-     "registers": 4,
-     "complexity": 0
-    },
-    "entity": {
-     "expressions": 19695,
-     "unique": 10921,
-     "operations": 9054,
-     "registers": 218,
-     "complexity": 36041
-    },
-    "tile": {
-     "expressions": 131990,
-     "unique": 82788,
-     "operations": 81264,
-     "registers": 1157,
-     "complexity": 161018
-    }
-   }
-  },
-  {
-   "seed": 1000,
-   "size": 64,
-   "row": "map",
-   "map": "olde_world",
-   "modset": "M2",
-   "preset": "terra-nauvis-old-world",
-   "scale": 6,
-   "toggles": "on",
-   "programs": {
-    "cliff": {
-     "expressions": 12880,
-     "unique": 8022,
+     "expressions": 12877,
+     "unique": 8021,
      "operations": 7286,
-     "registers": 725,
-     "complexity": 1138
+     "registers": 724,
+     "complexity": 1140
     },
     "entity": {
-     "expressions": 29010,
-     "unique": 16259,
-     "operations": 11753,
+     "expressions": 28577,
+     "unique": 15996,
+     "operations": 11654,
      "registers": 338,
-     "complexity": 44975
+     "complexity": 44791
     },
     "tile": {
-     "expressions": 135004,
-     "unique": 84882,
-     "operations": 82847,
+     "expressions": 132089,
+     "unique": 82709,
+     "operations": 80851,
+     "registers": 1159,
+     "complexity": 160946
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 2,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 19693,
+     "unique": 10920,
+     "operations": 9051,
+     "registers": 217,
+     "complexity": 36060
+    },
+    "tile": {
+     "expressions": 126843,
+     "unique": 79273,
+     "operations": 77889,
+     "registers": 1159,
+     "complexity": 155374
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 3,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12877,
+     "unique": 8021,
+     "operations": 7285,
+     "registers": 724,
+     "complexity": 1140
+    },
+    "entity": {
+     "expressions": 28750,
+     "unique": 16102,
+     "operations": 11693,
+     "registers": 339,
+     "complexity": 44874
+    },
+    "tile": {
+     "expressions": 132675,
+     "unique": 83236,
+     "operations": 81341,
+     "registers": 1158,
+     "complexity": 161625
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 3,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 19693,
+     "unique": 10920,
+     "operations": 9051,
+     "registers": 218,
+     "complexity": 36060
+    },
+    "tile": {
+     "expressions": 127314,
+     "unique": 79720,
+     "operations": 78293,
+     "registers": 1158,
+     "complexity": 155961
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 4,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12877,
+     "unique": 8021,
+     "operations": 7287,
+     "registers": 724,
+     "complexity": 1140
+    },
+    "entity": {
+     "expressions": 28876,
+     "unique": 16179,
+     "operations": 11724,
+     "registers": 339,
+     "complexity": 44939
+    },
+    "tile": {
+     "expressions": 138594,
+     "unique": 86993,
+     "operations": 85047,
+     "registers": 1165,
+     "complexity": 168047
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 4,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 19693,
+     "unique": 10920,
+     "operations": 9051,
+     "registers": 219,
+     "complexity": 36060
+    },
+    "tile": {
+     "expressions": 133099,
+     "unique": 83404,
+     "operations": 81930,
+     "registers": 1165,
+     "complexity": 162252
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 5,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12877,
+     "unique": 8021,
+     "operations": 7286,
+     "registers": 724,
+     "complexity": 1140
+    },
+    "entity": {
+     "expressions": 28918,
+     "unique": 16205,
+     "operations": 11734,
+     "registers": 339,
+     "complexity": 44961
+    },
+    "tile": {
+     "expressions": 137508,
+     "unique": 86385,
+     "operations": 84389,
      "registers": 1157,
-     "complexity": 164080
+     "complexity": 166858
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 5,
+   "toggles": "off",
+   "programs": {
+    "cliff": {
+     "expressions": 19,
+     "unique": 17,
+     "operations": 2,
+     "registers": 4,
+     "complexity": 0
+    },
+    "entity": {
+     "expressions": 19693,
+     "unique": 10920,
+     "operations": 9051,
+     "registers": 218,
+     "complexity": 36060
+    },
+    "tile": {
+     "expressions": 131995,
+     "unique": 82791,
+     "operations": 81265,
+     "registers": 1157,
+     "complexity": 161048
+    }
+   }
+  },
+  {
+   "seed": 1000,
+   "size": 64,
+   "row": "map",
+   "map": "olde_world",
+   "modset": "M2",
+   "preset": "terra-nauvis-old-world",
+   "scale": 6,
+   "toggles": "on",
+   "programs": {
+    "cliff": {
+     "expressions": 12878,
+     "unique": 8021,
+     "operations": 7283,
+     "registers": 725,
+     "complexity": 1139
+    },
+    "entity": {
+     "expressions": 29008,
+     "unique": 16258,
+     "operations": 11750,
+     "registers": 338,
+     "complexity": 44998
+    },
+    "tile": {
+     "expressions": 135009,
+     "unique": 84885,
+     "operations": 82848,
+     "registers": 1157,
+     "complexity": 164110
     }
    }
   },
@@ -2463,18 +2463,18 @@
      "complexity": 0
     },
     "entity": {
-     "expressions": 19695,
-     "unique": 10921,
-     "operations": 9054,
+     "expressions": 19693,
+     "unique": 10920,
+     "operations": 9051,
      "registers": 217,
-     "complexity": 36041
+     "complexity": 36060
     },
     "tile": {
-     "expressions": 129479,
-     "unique": 81269,
-     "operations": 79703,
+     "expressions": 129484,
+     "unique": 81272,
+     "operations": 79704,
      "registers": 1157,
-     "complexity": 158244
+     "complexity": 158274
     }
    }
   }

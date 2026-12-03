@@ -16531,6 +16531,13 @@
    "dump": "m1",
    "slice": "extras",
    "registered": "2026-11-12"
+  },
+  "tn_distance_v2": {
+   "type": "noise-expression",
+   "sha256": "7714d078fce3f0753f301a51c38060154e9f1fe6aadfb2cda95a857c88a8792f",
+   "dump": "m1",
+   "slice": "extras",
+   "registered": "2026-11-30"
   }
  }
 }

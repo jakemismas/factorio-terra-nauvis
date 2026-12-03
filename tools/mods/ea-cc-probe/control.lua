@@ -200,8 +200,8 @@ local on_tick
 on_tick = function(e)
   for _, j in ipairs(storage.jobs) do
     -- the positive control, one tick before the read: a surface made with no map gen settings of its own
-    -- inherits the save's defaults, an Earth preset's keys included, unless the mod under test's surface
-    -- guard strips them
+    -- inherits the save's defaults, an Earth preset's keys included, and has no planet, so the mod under
+    -- test's surface guard leaves it alone (from 1.3.0)
     if j.kind == "surfaces" and j.control and not j.control_tick and e.tick >= j.tick - 1 then
       if not game.surfaces[j.control] then
         game.create_surface(j.control)

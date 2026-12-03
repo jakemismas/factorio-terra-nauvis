@@ -14,7 +14,8 @@
 -- The spawn (spawn-cities): every geography read of a version with a spawn record
 -- shifts by the chosen city's offset, so the city sits at world (0, 0), where vanilla's start
 -- features stay: the 196 starting chunks, freeplay's crash site, the starting ore and the enemy-free
--- disc, which read distance, redirected on Earth presets to the distance from the origin. The city
+-- disc, which read distance, redirected on Earth presets to the distance from the origin (from 1.3.0 to the
+-- nearest starting point, which on a single-player world is the origin). The city
 -- fold turns the map-qualified per-save city number (0 random) into the resolved index and the tile
 -- offset of the city's pixel centre, scale (col - wr) + floor(scale / 2) (the tile holding the
 -- centre); it folds to constants, so the chain's constant slots accept it (the Tile program measured
@@ -284,8 +285,9 @@ local function spawn(map_key, v)
   end
   local dist = sp.distance
 
-  -- distance on Earth presets: from the spawn, which the shift keeps at the origin, whatever
-  -- starting_points holds (measured: one patch per ore, 0 enemies within 150 tiles).
+  -- distance on Earth presets up to 1.2.0: from the spawn, which the shift keeps at the origin, whatever
+  -- starting_points holds (measured: one patch per ore, 0 enemies within 150 tiles). The start land guarantee and
+  -- the inland lakes below read it by name on every world. Presets from 1.3.0 name the nearest-start body at the end.
   def(dist, "sqrt(x * x + y * y)")
 
   -- The start land guarantee: land inside `radius` tiles of the spawn, -inf (neutral for max) beyond.
@@ -361,5 +363,11 @@ for _, key in ipairs(cfg.map_order) do
     end
   end
 end
+
+-- distance on Earth presets from 1.3.0 (config.lua spawn_distance): the base game's own body (core
+-- noise-programs.lua), the distance to the nearest starting point. A single-player world's one starting point is
+-- the origin, where the shift keeps the spawn, so it equals the first body there. It reads no `distance`, the
+-- property it replaces.
+def(cfg.spawn_distance.name, "distance_from_nearest_point{x = x, y = y, points = starting_positions}")
 
 data:extend(E)

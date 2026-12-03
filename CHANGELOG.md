@@ -8,6 +8,43 @@ All notable changes to Terra Nauvis are documented in this file. The format foll
 Versions before 1.0.0 were released from an earlier repository and have no tags here. Names such as `tn_geo 21`
 or `tn_enemy_v2` are identifiers in the code: a geography version and a named noise expression.
 
+## [1.3.0] - 2026-12-02
+
+Version 1.3.0 follows 1.2.0. Nauvis in worlds made with earlier versions keeps loading unchanged, PvP rounds in a
+save made before 1.3.0 included. A game surface a team mod makes in such a world from now on gets the Earth map and
+a spawn city.
+
+### Added
+
+- PvP on the Earth map. On a world made from a Terra Nauvis preset, the base game's PvP scenario centres each round
+  on a spawn city whose land holds every team start, and the teams keep the distances PvP sets between them. With
+  the spawn city setting at Random the round's map seed picks the city from those that fit. With a fixed city the
+  round turns PvP's layout around the city, 10 degrees at a time, until every team start is on land. Spectators
+  still start at the centre PvP picked.
+- In a PvP round, a team start whose nearby land holds too little of a starting ore gets a patch of it, as the
+  single-player spawn does.
+- Team Competition plays on the Earth map, its ring of team bases around a spawn city whose land holds every base,
+  picked from the match's map seed among the cities that fit.
+- When no spawn city holds every team start, the game keeps its city and prints one line naming the setting to
+  change: the distance between teams, the number of teams, or spawn city Random.
+- City markers, the spawn city message and Exact coastlines follow the city of each PvP round and each team game
+  surface.
+
+### Changed
+
+- A surface without a planet, such as the game surface a PvP scenario or team mod makes, keeps the Earth map. The
+  other planets' surfaces still generate as their planet makes them, and a surface that already holds generated
+  terrain is never changed.
+- On new worlds, and on a game surface a team mod makes in an older world, every starting point gets the base
+  game's starting ore patches and enemy-free area, and ore hotspots near it start small, as at a single-player
+  spawn. A world with one starting point is unchanged.
+
+### Fixed
+
+- Exact coastlines follow the city of each PvP round. Before, after a round whose new map seed changed the city,
+  the coast corrections of the world's first city were written into the new city's coast.
+- The trees and rocks Exact coastlines puts on corrected coast follow each surface's own map seed.
+
 ## [1.2.0] - 2026-11-12
 
 Version 1.2.0 follows 1.1.0. Worlds made with earlier versions keep loading unchanged, their ore included, and the

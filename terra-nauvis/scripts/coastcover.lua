@@ -23,6 +23,10 @@ local H = CV.hash
 local ceil, floor, max, min = math.ceil, math.floor, math.max, math.min
 
 local RNG, SEED = nil, nil
+-- The map seed per surface index, read once: a surface's seed changes only when its settings are written, which
+-- vanilla PvP does right before it clears the surface, so scripts/teams.lua forgets a surface's seed whenever a
+-- surface is cleared or deleted (an index is reused). A peer that joins reads the same seed afresh.
+local SEEDS = {}
 -- Prototype facts by name: the grounds an autoplace allows (true: any, false: no autoplace), an entity's margin.
 local GROUNDS_E, GROUNDS_D, MARGIN = {}, {}, {}
 
@@ -223,7 +227,11 @@ end
 
 -- After set_tiles: the cover read before it, on the written land of chunk (cx, cy).
 function M.place(surface, cx, cy)
-  SEED = SEED or surface.map_gen_settings.seed
+  SEED = SEEDS[surface.index]
+  if SEED == nil then
+    SEED = surface.map_gen_settings.seed
+    SEEDS[surface.index] = SEED
+  end
   RNG = game.create_random_generator(chunk_seed(cx, cy))
   local x0, y0, m = cx * CT, cy * CT, 0
   for q = 1, NLAND do
@@ -257,6 +265,11 @@ function M.place(surface, cx, cy)
   if m > 0 then
     surface.create_decoratives{decoratives = OUT, check_collision = CV.check_collision}
   end
+end
+
+-- Drops a surface's cached map seed (scripts/teams.lua, on every cleared or deleted surface).
+function M.forget(index)
+  SEEDS[index] = nil
 end
 
 return M

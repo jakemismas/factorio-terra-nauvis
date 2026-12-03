@@ -278,16 +278,20 @@ Who enforces the rule: the static rows `frozen_static`, `bodies` and `append_onl
 
 | Event | Script | Work |
 |---|---|---|
-| `on_init` | guards, bandfix, start, markers | Detect the world, record its map, scale and geography, fix the start chunks, pick the start, draw markers |
-| `on_load` | bandfix | Re-register the chunk handler from the stored record. It writes nothing |
-| `on_configuration_changed` | guards, bandfix | Missing-name check, drift messages, surface sweep |
-| `on_surface_created` | guards | The surface guard |
+| `on_init` | guards, bandfix, start, markers, teams | Detect the world, record its map, scale and geography, fix the start chunks, pick the start, draw markers, make `storage.teams` |
+| `on_load` | bandfix, teams | Re-register the chunk handler and PvP's round event from storage. It writes nothing |
+| `on_configuration_changed` | guards, bandfix, teams | Missing-name check, drift messages, surface sweep, PvP's round event id asked again |
+| `on_surface_created` | guards, teams | The surface guard, then a team game surface's spawn city |
+| `on_surface_cleared` | teams | Vanilla PvP's round on Nauvis gets its city, a team surface's band-fix state is read again |
+| `on_surface_deleted` | teams | The surface's record goes (its index is reused) |
+| PvP's `on_round_start` | teams | PvP's reveal area charted round the origin, the start ore guarantee at every team start, the start message, the markers |
 | `on_player_created` | guards | Send each stored message to the new player once |
 | `on_runtime_mod_setting_changed` | markers | Draw or remove city markers |
 | `on_chunk_generated` | bandfix | Exact coastlines, only on a world whose preset baked `tn_bandfix` |
 
 `on_tick` and `on_nth_tick` are never registered, and no per-chunk event exists outside `scripts/bandfix.lua`;
-the static `registration` row checks registrations against this table. Control code reads save state only (the
+the static `registration` row checks registrations against this table. PvP's `on_round_start` has no
+`defines.events` name: its id comes from PvP's remote interface, and `scripts/teams.lua` registers it in one call. Control code reads save state only (the
 surface's expression names, `storage`, `calculate_tile_properties`, `script.active_mods`) and never calls
 `math.random`.
 
@@ -302,8 +306,16 @@ each is delivered to every player once, because a message printed in `on_init` r
 ### D33 surface guard
 
 A surface made after the world starts inherits the save's default expression names, so another planet would
-inherit Earth. On every surface other than Nauvis the guard removes each key of `preset_keys` whose value equals
-the save's default; a planet that sets a key itself keeps it. D33 is the name the code uses for this rule.
+inherit Earth. On a surface whose planet is set and is not Nauvis the guard removes each key of `preset_keys` whose
+value equals the save's default. A planet that sets a key itself keeps it. D33 is the name the code uses for this
+rule.
+
+From 1.3.0 two cases are left alone. A surface with no planet keeps the Earth keys it was made with: that is a
+scenario's or a team mod's copy of Nauvis (Team Competition's game surface, PvP's lobby) or a platform, and a PvP
+game on the Earth map needs its own surface to be Earth. A surface that already holds a generated chunk is never
+stripped, so the sweep at a configuration change cannot cut a seam into terrain a world already has (Team
+Competition ties its surface to a copy of the Nauvis planet after creating it). The static `d33_guard` row requires
+both tests in `M.surface_guard`.
 
 ### Exact coastlines
 
@@ -323,6 +335,27 @@ with an empty cache computes the same tiles.
 At world start, `scripts/start.lua` reads the resolved city back with `calculate_tile_properties`, sets the intro
 message, and stores the RSO and zone warnings. `scripts/start_ore.lua` floods the land the player can reach on
 foot within 160 tiles and places a patch of any starting ore that land lacks.
+
+### Team surfaces
+
+From 1.3.0 `scripts/teams.lua` gives a PvP game surface a spawn city whose land holds every team start (issue 53).
+Team Competition's game surface (no planet, the Earth keys, two or more starting points) gets one inside
+`create_surface`, when `on_surface_created` reaches the mod, before any of its chunks generate. Vanilla PvP's Nauvis
+gets one when PvP clears it for a round: every team spawn and starting point moves by minus their centre, snapped to
+PvP's 32-tile grid, so the round centres on the city and the distances between teams stay PvP's own. A fixed city
+turns PvP's layout around the centre in steps of 10 degrees until every start fits. A save made before 1.3.0 keeps its
+Nauvis as it is.
+
+The keys a city changes come from `presets.lua`, which bakes every city of every geography version and exports the
+keys that differ to a `mod-data` prototype (`config.lua` `teams.mod_data`). The service writes them over the surface's
+own keys and reads `elevation` with `calculate_tile_properties` at each start and four points 64 tiles out. With the
+city setting at Random it tries the cities in an order drawn from the surface's hashed map seed and keeps the first
+that fits. Each pick logs one `Terra Nauvis teams:` line. The band fix (`bandfix.attach`), the city markers and the
+start message follow each surface's own city. The state is `storage.teams`, keyed by surface index.
+
+For vanilla PvP a city also needs dry ground: at least 0.92 of a 4-tile grid within 64 tiles of every team start
+above sea level, tested only on cities that pass the first test. At PvP's `on_round_start` the start ore guarantee of
+`scripts/start_ore.lua` runs round every team start, as it does round the single-player spawn.
 
 ## Compatibility
 

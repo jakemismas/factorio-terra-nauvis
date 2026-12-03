@@ -1,0 +1,8 @@
+{
+  "name": "tnp-tc-start-probe",
+  "version": "0.2.0",
+  "title": "Gate probe: Team Competition team starts emulated",
+  "author": "Jake Mismas",
+  "factorio_version": "2.1",
+  "dependencies": ["base", "? terra-nauvis", "? space-age"]
+}

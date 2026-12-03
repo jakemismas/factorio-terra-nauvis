@@ -1,0 +1,8 @@
+{
+  "name": "tnp-pvp-probe",
+  "version": "0.2.0",
+  "title": "Gate probe: vanilla PvP rounds on an Earth world",
+  "author": "Jake Mismas",
+  "factorio_version": "2.1",
+  "dependencies": ["base", "? terra-nauvis"]
+}

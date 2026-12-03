@@ -55,6 +55,8 @@ local EU_CITY_CX = NOISE .. "city_cx_europe_v1"
 local EU_CITY_CY = NOISE .. "city_cy_europe_v1"
 local START_LAND = NOISE .. "start_land_v1"
 local DISTANCE = NOISE .. "distance_v1"
+-- 1.3.0: the distance redirect's second body (spawn_distance below)
+local DISTANCE2 = NOISE .. "distance_v2"
 -- The spawn bearings per city and scale (tools/build_spawn.py): name-free data.
 local EU_SPAWN_FILE = "prototypes/generated/spawn_europe_v1.lua"
 
@@ -1140,7 +1142,7 @@ return {
     -- 1.0.0: the name the mod list and the mod portal show (info.json title, locale mod-name). `title` above
     -- stays the short name that starts every log and chat line.
     mod_title = "Terra Nauvis: Earth Maps",
-    version = "1.2.0",
+    version = "1.3.0",
     author = "Jake Mismas",
     homepage = "https://github.com/jakemismas/factorio-terra-nauvis",
     factorio_version = "2.1",
@@ -1706,6 +1708,44 @@ return {
   -- own.
   layer_chain_geo = {europe = 14, atlantic = 17, olde_world = 18},
 
+  -- 1.3.0 (issue 53): the distance redirect's second body, the base game's own `distance`, the distance to the nearest
+  -- starting point. A new preset of a version with a spawn record names it for `distance` over the spawn record's
+  -- body, which stays defined and which the start land guarantee, the inland lakes and Destroyed Europe's start keep
+  -- reading by name. A single-player world has one starting point, at the origin where the shift keeps the spawn, so
+  -- it reads the same distance there. A surface with several starting points (a team mod's game surface) gets the
+  -- start area, the starting ore and the enemy-free start at each of them. Worlds made earlier keep tn_distance_v1.
+  spawn_distance = {name = DISTANCE2},
+
+  -- 1.3.0 (issue 53): the spawn city per team game surface (scripts/teams.lua, ARCHITECTURE.md "Team surfaces"). A
+  -- team mod's game surface (no planet, the Earth keys, at least min_spots starting points, Team Competition's) gets a
+  -- city whose land holds every team start when it is created, and vanilla PvP's Nauvis gets one at every round, its
+  -- teams moved so the round centres on the city. presets.lua exports, per geography version with a spawn record and
+  -- per city number, every key a preset made with that city bakes differently, to the mod-data prototype mod_data.
+  --   tag        the log line of every pick (time_tag: how long it took, nofit_tag: the text printed when no city fits)
+  --              ore_tag: one line per vanilla PvP team start the start ore guarantee served at its round start
+  --   snap       vanilla PvP's grid: its team spawns are multiples of it, and the service moves a round by multiples
+  --   probe      a spot fits when it and the four points this many tiles out along the axes have elevation above 0
+  --   min_spots  the starting points a surface needs to be a team surface
+  --   turns      how many turns of turn_degrees a fixed city tries for vanilla PvP's layout around the centre
+  --   hash       the surface's map seed is hashed with these before it seeds the generator that picks the city
+  --   pvp        vanilla PvP's remote interface and the functions the service calls
+  --   dry        vanilla PvP's second stage: a city also needs this share of dry ground within radius tiles of every
+  --              start, read as the grid points step tiles apart whose elevation is above 0. The gates count dry
+  --              tiles within 64 and want 0.9, and the 4-tile grid read them within 0.002 at the rounds that failed
+  --              (shallow and marsh water at elevation above 0 aside), so 0.92 keeps a margin. At most tries cities
+  --              (or turns) take the second stage, then the driest of them is kept with every start on land (wet_tag).
+  teams = {
+    mod_data = ID .. "-teams",
+    tag = "Terra Nauvis teams:", time_tag = "Terra Nauvis teams time:", nofit_tag = "Terra Nauvis teams nofit:",
+    ore_tag = "Terra Nauvis teams ore:",
+    wet_tag = "Terra Nauvis teams wet:",
+    snap = 32, probe = 64, min_spots = 2, turns = 36, turn_degrees = 10,
+    hash = {modulus = 4294967296, mul = 1103515245, add = 12345, floor = 342},
+    pvp = {interface = "pvp", teams = "get_teams", config = "get_config", event = "get_event_name",
+           round_start = "on_round_start"},
+    dry = {share = 0.92, radius = 64, step = 4, tries = 8},
+  },
+
   -- The frames (0.3.0: one geography version per map, since no world existed on an earlier
   -- version): the coordinate chain of each layer_chain_geo release, kept when its version was dropped, because every
   -- map-wide layer body reads it by name. A frame is that chain alone: its geo tiles and reference pixels on the
@@ -2189,6 +2229,12 @@ return {
                ORE .. "uranium_ore_r_v5", ORE .. "crude_oil_r_v5", ORE .. "iron_ore_p_v6", ORE .. "copper_ore_p_v6",
                ORE .. "coal_p_v6", ORE .. "stone_p_v6", ORE .. "uranium_ore_p_v6", ORE .. "crude_oil_p_v5",
                NOISE .. "ore_open_v5", NOISE .. "ore_open_plants_v5"},
+    },
+    -- The nearest-start distance (1.3.0, spawn_distance): no geography, new presets name it for `distance` over the
+    -- spawn record's body.
+    {
+      release = "1.3.0",
+      names = {DISTANCE2},
     },
     -- Lean ore (1.2.0, resources.lean and hotspots_v5): the ordinary ore's lean richness wrappers, the lean hotspot
     -- bodies, their quantities and unit terms, the faded stone factor, the enemy layer and nests, the trees' shares
@@ -4535,6 +4581,8 @@ return {
       moscow_no_ab = "moscow-no-ab",
       start_ore = "start-ore",
       start_ore_none = "start-ore-none",
+      teams_nofit_tc = "teams-nofit-tc",
+      teams_nofit_pvp = "teams-nofit-pvp",
     },
   },
 

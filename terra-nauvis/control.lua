@@ -14,11 +14,14 @@
 -- registration); its drift line joins on_configuration_changed. Then come the city
 -- markers: drawn in on_init when their runtime-global setting is on, and drawn or removed when it
 -- changes. bandfix.on_init runs before start.on_init because the start ore guarantee reads the tiles the
--- band fix writes.
+-- band fix writes. From 1.3.0 the team surfaces service (scripts/teams.lua) gives each PvP game surface a spawn city:
+-- a new surface with team starting points after the surface guard, vanilla PvP's Nauvis when PvP clears it for a
+-- round, and PvP's round event registered from storage in on_init and on_load. A deleted surface's record goes.
 local guards = require("scripts.guards")
 local start = require("scripts.start")
 local bandfix = require("scripts.bandfix")
 local markers = require("scripts.markers")
+local teams = require("scripts.teams")
 
 script.on_init(function()
   guards.on_init()
@@ -26,16 +29,26 @@ script.on_init(function()
   start.on_init()
   markers.on_init()
   guards.sweep_surfaces()
+  teams.on_init()
 end)
 
-script.on_load(bandfix.on_load)
+script.on_load(function()
+  bandfix.on_load()
+  teams.on_load()
+end)
 
 script.on_configuration_changed(function(data)
   guards.on_configuration_changed(data)
   bandfix.on_configuration_changed(data)
   guards.sweep_surfaces()
+  teams.on_configuration_changed()
 end)
 
-script.on_event(defines.events.on_surface_created, guards.on_surface_created)
+script.on_event(defines.events.on_surface_created, function(event)
+  guards.on_surface_created(event)
+  teams.on_surface_created(event)
+end)
+script.on_event(defines.events.on_surface_cleared, teams.on_surface_cleared)
+script.on_event(defines.events.on_surface_deleted, teams.on_surface_deleted)
 script.on_event(defines.events.on_player_created, guards.on_player_created)
 script.on_event(defines.events.on_runtime_mod_setting_changed, markers.on_setting_changed)

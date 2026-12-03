@@ -1,0 +1,8 @@
+{
+  "name": "tnp-pvp-move-probe",
+  "version": "0.1.0",
+  "title": "Issue 53 probe: move PvP teams after the surface clear",
+  "author": "Jake Mismas",
+  "factorio_version": "2.1",
+  "dependencies": ["base", "? terra-nauvis"]
+}

@@ -101,20 +101,47 @@ local function draw(surface, earth)
   return #ids
 end
 
+-- 1.3.0 (issue 53): one surface's markers in line with the setting, for `rec`, a record with the fields draw reads
+-- (map, scale, geo, markers): storage.earth for Nauvis, a team surface's record in storage.teams (scripts/teams.lua)
+-- for a team game surface, whose city the service chose. The city offset is read back from that surface, so the
+-- markers follow its own city.
+function M.sync_surface(surface, rec)
+  local removed = clear(rec)
+  local drawn = 0
+  if settings.global[setting_name()].value then
+    drawn = draw(surface, rec)
+  end
+  log({"", cfg.identity.title, ": city markers removed ", removed, ", drawn ", drawn, " on ", surface.name})
+end
+
 -- Brings the save's markers in line with the setting: removes the recorded ones, then draws every city
--- again when the setting is on.
+-- again when the setting is on. From 1.3.0 also on every team game surface the city service set.
 function M.sync()
   local earth = storage.earth
   local surface = game.surfaces["nauvis"]
-  if not (earth and surface) then
-    return
+  if earth and surface then
+    local removed = clear(earth)
+    local drawn = 0
+    if settings.global[setting_name()].value then
+      drawn = draw(surface, earth)
+    end
+    log({"", cfg.identity.title, ": city markers removed ", removed, ", drawn ", drawn})
   end
-  local removed = clear(earth)
-  local drawn = 0
-  if settings.global[setting_name()].value then
-    drawn = draw(surface, earth)
+  -- in index order, so every peer draws (and numbers) the markers alike
+  local teams = storage.teams
+  local list = {}
+  for index, rec in pairs(teams and teams.surfaces or {}) do
+    if rec.own_markers then
+      list[#list + 1] = index
+    end
   end
-  log({"", cfg.identity.title, ": city markers removed ", removed, ", drawn ", drawn})
+  table.sort(list)
+  for _, index in ipairs(list) do
+    local s = game.get_surface(index)
+    if s and s.valid then
+      M.sync_surface(s, teams.surfaces[index])
+    end
+  end
 end
 
 -- on_init, after guards.on_init has detected an Earth world and filled storage.earth.

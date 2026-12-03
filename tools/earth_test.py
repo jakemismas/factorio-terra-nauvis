@@ -65,8 +65,8 @@ BUDGETS = TESTS / "budgets.json"
 BASELINES = TESTS / "baselines"
 SUITES = BASELINES / "suites"
 DEFAULT_WS = str(Path.home() / "Documents" / "Factorio")
-# re-baselined from 2.1.23 build 87750 after the game's update to 2.1.24
-GAME_VERSION, GAME_BUILD = "2.1.24", "87808"
+# re-baselined from 2.1.24 build 87808 after the game's update to 2.1.25
+GAME_VERSION, GAME_BUILD = "2.1.25", "88022"
 GATE_BUDGET_S = 9 * 60
 SEED = 1000
 SEEDS = (1000, 1002, 1004)
@@ -11370,6 +11370,9 @@ def re_dump_facts(cfg, d1, frozen):
             sp = tnconfig.spawn_of(v)
             if sp:
                 allowed |= {sp["city"], sp["city_index"], sp["distance"]}
+    # 1.3.0: the redirect's nearest-start body (config.lua spawn_distance), which new presets name for distance
+    if (cfg.get("spawn_distance") or {}).get("name"):
+        allowed.add(cfg["spawn_distance"]["name"])
     roots = [h["names"][k] for h in H["resources"] for k in ("v", "p", "r")] + [EN["layer"], RS["sea"]["name"]]
     bad = {}
     for root in roots:
@@ -28671,14 +28674,15 @@ def cc_suite_checks(ctx, mods, sec6, checks, d, limits, ctl, timing, sig):
                                   t17_derive)
 
     # ---------------------------------------------------------------------------------------------- T14
-    # T14 (SS; M4 at runtime; M1 and M2 static): in an Earth world on the full pack every surface but Nauvis
-    # (minime's hidden surfaces among them) reads the Earth map id as 0 or unrecognized while Nauvis reads it above
-    # 0 (G5). The positive control is a surface the probe makes with no map gen settings of its own, which inherits
-    # the save's defaults: the guard must strip it on M4 and beside minime alone, and a staged copy whose guard
-    # returns at once must leave it reading the map id (minime passes its own settings to create_surface, so its
-    # surfaces inherit nothing either way: an earlier run read them as unrecognized with and without the
-    # guard). Static: the walker holds on M1 against M0 and on M2 against BAB with the stable hooks allowed
-    # (cc_t14_walk), and its positive controls are found.
+    # T14 (SS, M4 at runtime, M1 and M2 static): in an Earth world on the full pack every planet surface but Nauvis
+    # and minime's hidden surfaces read the Earth map id as 0 or unrecognized while Nauvis reads it above 0 (G5).
+    # From 1.3.0 (issue 53) the guard leaves a surface with no planet alone, so the surface the probe makes with no
+    # map gen settings of its own keeps the save's defaults and reads the map id on every run, guarded or not: that
+    # reading is the check's positive control (it can see the Earth id on a surface other than Nauvis). minime passes
+    # its own settings to create_surface, so its surfaces inherit nothing either way (an earlier run read them as
+    # unrecognized with and without the guard). The guard's strip of a planet surface is t14_planet's. Static: the
+    # walker holds on M1 against M0 and on M2 against BAB with the stable hooks allowed (cc_t14_walk), and its
+    # positive controls are found.
     t14_keys = [K["map"], K["geo"]]
     t14_control = "ea-cc-probe-control"
 
@@ -28723,14 +28727,17 @@ def cc_suite_checks(ctx, mods, sec6, checks, d, limits, ctl, timing, sig):
                 fails.append(f"{label}: no minime surface exists to read (T14 needs minime's hidden surfaces)")
             if t14_control not in others:
                 fails.append(f"{label}: the probe's control surface is missing")
-            if label == "minime-unguarded":
-                if not (isinstance(ctl_, (int, float)) and ctl_ > 0):
-                    fails.append(f"positive control: with the guard disabled the control surface reads {ctl_!r}, not the "
-                                 f"Earth map id: the check cannot see a leak (G6)")
-            else:
-                bad = {n: v for n, v in others.items() if not (v == "unrecognized" or v == 0)}
+            elif not (isinstance(ctl_, (int, float)) and ctl_ > 0):
+                fails.append(f"positive control: {label}'s control surface (no planet, no settings of its own) reads "
+                             f"{ctl_!r}, not the Earth map id: from 1.3.0 a surface with no planet keeps the Earth keys, "
+                             f"so the check cannot see a leak (G6)")
+            if label != "minime-unguarded":
+                planet_of = {n: s.get("planet") for n, s in surfs.items()}
+                bad = {n: v for n, v in others.items() if (n in mini or (planet_of.get(n) or "nauvis") != "nauvis")
+                       and not (v == "unrecognized" or v == 0)}
                 if bad:
-                    fails.append(f"{label}: surfaces other than Nauvis read the Earth map id: {bad} (D33)")
+                    fails.append(f"{label}: planet surfaces other than Nauvis or minime's read the Earth map id: {bad} "
+                                 f"(D33)")
         # the static walker on M1 against M0 and on M2 against BAB, with its positive controls
         _, _, g0 = first_preset(cfg)
         for label, da, db in (("m1", "dump_m1", "dump_m0"), ("m2", "dump_m2", "dump_bab")):

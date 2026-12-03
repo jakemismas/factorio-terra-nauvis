@@ -56,9 +56,16 @@ SPACE_AGE_FLAGS = {"quality_required", "rail_bridges_required", "spoiling_requir
                    "space_travel_required"}
 DEP_RE = re.compile(r"^\s*(?P<prefix>\(\?\)|[!?~+])?\s*(?P<name>[A-Za-z0-9_\-]+(?: [A-Za-z0-9_\-]+)*)\s*"
                     r"(?:(?P<op><=|>=|<|>|=)\s*(?P<ver>\S+))?\s*$")
-ALLOWED_EVENTS = {"on_surface_created", "on_player_created", "on_runtime_mod_setting_changed"}
-BANDFIX_EVENTS = {"on_chunk_generated", "on_chunk_deleted", "on_surface_cleared", "on_surface_deleted"}
+# 1.3.0 (issue 53): on_surface_cleared and on_surface_deleted serve the team surfaces service (scripts/teams.lua): a
+# cleared Nauvis is vanilla PvP's new round, a deleted surface drops its record. Neither is per chunk.
+ALLOWED_EVENTS = {"on_surface_created", "on_player_created", "on_runtime_mod_setting_changed", "on_surface_cleared",
+                  "on_surface_deleted"}
+BANDFIX_EVENTS = {"on_chunk_generated", "on_chunk_deleted"}
 BANDFIX_FILE = "scripts/bandfix.lua"
+# 1.3.0: vanilla PvP's on_round_start has no defines.events name: its id comes from PvP's remote interface and is kept
+# in storage. scripts/teams.lua alone may register it, in exactly one call whose event is the identifier named here.
+TEAMS_FILE = "scripts/teams.lua"
+TEAMS_CUSTOM_EVENT = "round_start"
 SCRIPT_LIFECYCLE = {"on_init", "on_load", "on_configuration_changed"}
 # Data files, exempt from the literal rule: config, the approval tables and every generated file, the
 # control stage's band-fix tables among them (coast-band-fix: terra-nauvis/scripts/generated/).
@@ -654,7 +661,9 @@ def registration_findings(mod=MOD):
     with a literal event from the table, a lifecycle call (on_init, on_load,
     on_configuration_changed) in control.lua or scripts/, or a read of script.mod_name,
     active_mods, feature_flags or level; any other reference (an alias, an argument, a stored
-    method, bracket indexing, a method call) is flagged. So are _G, _ENV, rawget, rawset, getfenv,
+    method, bracket indexing, a method call) is flagged, except that scripts/teams.lua may register vanilla PvP's round event,
+    whose id has no defines.events name, in one call whose event is the identifier TEAMS_CUSTOM_EVENT. So are _G,
+    _ENV, rawget, rawset, getfenv,
     setfenv, load, loadstring, loadfile and dofile; a require that is not a string literal naming a
     file of the mod or an allowed core module (the core event_handler library registers events); a
     reference to defines.events.on_tick or on_nth_tick anywhere and to a per-chunk event outside
@@ -683,6 +692,7 @@ def registration_findings(mod=MOD):
         def is_script(n):
             return isinstance(n, astnodes.Name) and n.id == "script"
         allowed = set()
+        custom = 0
         for n in nodes:
             if isinstance(n, astnodes.Call) and isinstance(n.func, astnodes.Index) and n.func.notation == DOT \
                     and is_script(n.func.value) and isinstance(n.func.idx, astnodes.Name):
@@ -699,6 +709,11 @@ def registration_findings(mod=MOD):
                         out.append(f"{r}:{line(n)}: script.on_event without an event")
                         continue
                     ev = n.args[0]
+                    if isinstance(ev, astnodes.Name) and ev.id == TEAMS_CUSTOM_EVENT and r == TEAMS_FILE:
+                        custom += 1
+                        if custom > 1:
+                            out.append(f"{r}:{line(n)}: a second registration of PvP's round event (one call only)")
+                        continue
                     evs = [f.value for f in ev.fields] if isinstance(ev, astnodes.Table) else [ev]
                     for e in evs:
                         d = _dotted(e, astnodes)
@@ -783,6 +798,16 @@ GUARDS_FILE = "scripts/guards.lua"
 # guard that strips keys from surfaces other than Nauvis may strip one only through guards.lua's
 # M.earth_valued (the save's default value names an Earth body, or the key is an Earth per-save key).
 D33_PREDICATE = "earth_valued"
+# 1.3.0 (issue 53): the guard acts only on a surface whose planet is set and is not Nauvis, so a team or PvP mod's
+# game surface (no planet) keeps the Earth keys, and never on a surface that holds a generated chunk, so the
+# configuration-change sweep cannot cut a seam into terrain a world already has. Read in the guard's code, comments
+# stripped. The fixtures remove each test from the real guard with these patterns.
+D33_PLANET_RE = re.compile(r"\bsurface\.planet\b[^\n]*\bplanet\.name\s*~=\s*\"nauvis\"")
+D33_CHUNK_RE = re.compile(r"\bfor\s+(\w+)\s+in\s+surface\.get_chunks\(\)\s+do\s+if\s+surface\.is_chunk_generated\(")
+D33_PLANET_BLOCK = re.compile(r"\n[ \t]*if not \(surface\.planet and surface\.planet\.name ~= \"nauvis\"\) then\n"
+                              r"[ \t]*return 0\n[ \t]*end(?=\n)")
+D33_CHUNK_BLOCK = re.compile(r"\n[ \t]*for chunk in surface\.get_chunks\(\) do\n[ \t]*if surface\.is_chunk_generated\("
+                             r"[^\n]*\n[ \t]*return 0\n[ \t]*end\n[ \t]*end(?=\n)")
 
 
 def lua_function_body(text, name):
@@ -797,7 +822,8 @@ def lua_function_body(text, name):
 def d33_findings(text):
     """The D33 rule on guards.lua's text: M.earth_valued is defined, reads config.lua's noise prefix and
     tests both the key and the value; and the surface guard, where the tree has one, strips a listed key
-    only through it."""
+    only through it, and (1.3.0) only on a surface whose planet is set and is not Nauvis and that holds no
+    generated chunk."""
     out = []
     pred = lua_function_body(text, f"M.{D33_PREDICATE}")
     if pred is None:
@@ -809,6 +835,16 @@ def d33_findings(text):
         out.append(f"M.surface_guard strips config.lua's preset_keys without M.{D33_PREDICATE}: on a world that is no "
                    f"Earth map it would blank a planet's own vanilla key (Lakes and Island: cliffiness, "
                    f"cliff_elevation on Space Age's planets; ARCHITECTURE.md, \"D33 surface guard\")")
+    if guard is not None and "preset_keys" in guard:
+        code = re.sub(r"--[^\n]*", "", guard)
+        if not D33_PLANET_RE.search(code):
+            out.append("M.surface_guard must return before stripping unless surface.planet is set and "
+                       "surface.planet.name ~= \"nauvis\": a surface with no planet (a team or PvP mod's game surface) "
+                       "keeps the Earth keys (ARCHITECTURE.md, \"D33 surface guard\")")
+        if not D33_CHUNK_RE.search(code):
+            out.append("M.surface_guard must return before stripping when surface.is_chunk_generated holds for a chunk "
+                       "of surface.get_chunks(): the sweep must not cut a seam into generated terrain "
+                       "(ARCHITECTURE.md, \"D33 surface guard\")")
     return out
 
 
@@ -819,7 +855,8 @@ def row_d33(mod=MOD):
     f = d33_findings(text)
     has_guard = lua_function_body(text, "M.surface_guard") is not None
     return f, (f"guards.lua's M.{D33_PREDICATE} holds D33's strip rule" +
-               ("; M.surface_guard strips through it" if has_guard else "; no surface guard in this tree yet"))
+               (", M.surface_guard strips through it, on another planet's surface with no generated chunk only"
+                if has_guard else ", no surface guard in this tree yet"))
 
 
 D33_UNRESTRICTED = """function M.surface_guard(surface)
@@ -834,10 +871,24 @@ D33_UNRESTRICTED = """function M.surface_guard(surface)
 end
 """
 
+# the unrestricted guard behind the 1.3.0 tests: another planet's surface only, none that holds a generated chunk
+D33_GUARDED = D33_UNRESTRICTED.replace("""function M.surface_guard(surface)
+""", """function M.surface_guard(surface)
+  if not (surface.planet and surface.planet.name ~= "nauvis") then
+    return 0
+  end
+  for chunk in surface.get_chunks() do
+    if surface.is_chunk_generated({chunk.x, chunk.y}) then
+      return 0
+    end
+  end
+""")
+
 
 def d33_fixtures():
     """The d33 row's positive controls: a surface guard that compares values alone fails, the same guard
-    through M.earth_valued passes, and a guards.lua without the predicate fails."""
+    through M.earth_valued, the planet test and the chunk test passes, a guards.lua without the predicate fails,
+    and the real guard without its planet test or without its chunk test fails."""
     out = []
     real = read_text_or_none(MOD / GUARDS_FILE) or ""
     pred = lua_function_body(real, f"M.{D33_PREDICATE}") or ""
@@ -850,11 +901,17 @@ def d33_fixtures():
         return real.replace(guard, text.rstrip("\n")) if guard else real + "\n" + text
     bad = with_guard(D33_UNRESTRICTED)
     out.append(("d33: a surface guard that compares values alone fails", bool(d33_findings(bad)), ""))
-    good = with_guard(D33_UNRESTRICTED.replace(
+    good = with_guard(D33_GUARDED.replace(
         "tostring(v) == tostring(d) then", "tostring(v) == tostring(d) and M.earth_valued(key, d) then"))
     out.append(("d33: the guard through M.earth_valued passes", not d33_findings(good), d33_findings(good)[:1]))
     out.append(("d33: a guards.lua without the predicate fails", bool(d33_findings(real.replace(pred, ""))) if pred
                 else False, ""))
+    # 1.3.0: the real guard with its planet test or its chunk test removed fails (each pattern must match once)
+    for what, block in (("planet", D33_PLANET_BLOCK), ("chunk", D33_CHUNK_BLOCK)):
+        cut, n = block.subn("", guard or "")
+        ok = bool(guard) and n == 1 and bool(d33_findings(real.replace(guard, cut)))
+        out.append((f"d33: the real guard without its {what} test fails", ok,
+                    "" if ok else f"{n} matches of the {what} test in the real M.surface_guard"))
     return out
 
 
@@ -936,6 +993,9 @@ WARNING_WRITER = "record_warning"
 
 
 STORED_TABLES = {"storage", "storage.earth", "storage.map_type"}
+# 1.3.0: the team surfaces service's root, which only scripts/teams.lua builds or replaces (other files read it and
+# set fields of a record, as scripts/bandfix.lua sets a record's band-fix state).
+TEAMS_TABLES = {"storage.teams"}
 
 
 def storage_contract_findings(mod=MOD, cfg=None):
@@ -968,6 +1028,11 @@ def storage_contract_findings(mod=MOD, cfg=None):
                     if table_name(t) in STORED_TABLES:
                         out.append(f"{r}:{getattr(n, 'line', '?')}: replaces {table_name(t)} wholesale, which "
                                    f"{GUARDS_FILE} builds (add or change fields of your own instead)")
+            if isinstance(n, astnodes.Assign) and r != TEAMS_FILE:
+                for t in n.targets:
+                    if table_name(t) in TEAMS_TABLES:
+                        out.append(f"{r}:{getattr(n, 'line', '?')}: replaces {table_name(t)} wholesale, which "
+                                   f"{TEAMS_FILE} builds (set fields of a record instead)")
             if isinstance(n, astnodes.Index) and r != GUARDS_FILE:
                 k = n.idx.id if n.notation == DOT and isinstance(n.idx, astnodes.Name) else (
                     (n.idx.s.decode() if isinstance(n.idx.s, bytes) else n.idx.s)
@@ -3829,6 +3894,8 @@ def registration_form_fixtures(td):
         "registration: a per-chunk event name as a string": ("scripts/guards.lua",
                                                               "local n = 'on_chunk_generated'\nreturn n\n"),
         "registration: script:method call": ("control.lua", "script:on_event(1, function() end)\n"),
+        "registration: PvP's round event outside scripts/teams.lua": (
+            "scripts/guards.lua", "local round_start = 1\nscript.on_event(round_start, function() end)\n"),
         "registration: a handler file under a dist folder": ("scripts/dist/tick.lua", f"script.on_event({ev}.on_tick, "
                                                                                       "function() end)\n"),
     }
@@ -3839,6 +3906,13 @@ def registration_form_fixtures(td):
         _write(m, path, text)
         f = registration_findings(m)
         out.append((label, bool(f), f[:1]))
+    m = td / "reg-second-round-event" / "terra-nauvis"
+    shutil.copytree(MOD, m)
+    teams = (m / TEAMS_FILE).read_text(encoding="utf-8")
+    _write(m, TEAMS_FILE, teams.replace("\nreturn M\n", "\nfunction M.again(round_start)\n  script.on_event(round_start, "
+                                                         "nil)\nend\n\nreturn M\n"))
+    f = registration_findings(m)
+    out.append(("registration: a second registration of PvP's round event in scripts/teams.lua", bool(f), f[:1]))
     m = td / "reg-clean" / "terra-nauvis"
     shutil.copytree(MOD, m)
     _write(m, "scripts/ok.lua", f"script.on_init(function() end)\nscript.on_event({ev}.on_player_created, "
@@ -4122,6 +4196,8 @@ def storage_contract_fixtures(td):
             "scripts/start.lua", "storage.earth = {schema = 1}\n"),
         "storage: another file replaces storage.map_type by string key": (
             "scripts/start.lua", "storage[\"map_type\"] = nil\n"),
+        "storage: another file replaces storage.teams wholesale": (
+            "scripts/start.lua", "storage.teams = {schema = 1}\n"),
     }
     for label, (path, text) in cases.items():
         m = td / ("mod-st-" + str(abs(hash(label)) % 10 ** 8)) / "terra-nauvis"

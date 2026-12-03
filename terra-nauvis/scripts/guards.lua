@@ -4,7 +4,8 @@
 -- property_expression_names, storage, script.active_mods and prototypes.named_noise_expression;
 -- the drift line also reads the startup settings it compares the save with, and never changes the
 -- world. The surface guard is the one writer of another surface's map_gen_settings: it removes the
--- Earth keys a planet surface inherited from the save's defaults (ARCHITECTURE.md, "D33 surface guard").
+-- Earth keys another planet's new surface inherited from the save's defaults (ARCHITECTURE.md, "D33
+-- surface guard").
 --
 -- An Earth world's Nauvis surface holds tn_geo (it was made from an Earth preset). A Map-type-only
 -- world names a version of one of the maps' elevation entries for elevation and holds no tn_geo; its
@@ -450,7 +451,7 @@ function M.earth_valued(key, value)
   return earth(key) or earth(value)
 end
 
--- The surface guard (ARCHITECTURE.md, "D33 surface guard"): a surface other than Nauvis inherits the save's
+-- The surface guard (ARCHITECTURE.md, "D33 surface guard"): another planet's surface inherits the save's
 -- default property_expression_names unless its planet sets a key itself, so it drops (writes "") each
 -- Earth preset key whose value equals the save's own default, with a whole-table assignment. A planet
 -- that sets a key keeps it, because its value differs. Only an Earth or Map-type-only world is
@@ -460,10 +461,23 @@ end
 -- distance, the lake mask, the water slider), and a vanilla preset sets some of them (Island and
 -- Lakes set elevation), so a non-Earth save is never touched and a Map-type-only world keeps every
 -- vanilla value. Under Space Age this keeps every other planet as it generates without Terra
--- Nauvis. Returns the number of keys removed.
+-- Nauvis. From 1.3.0 the guard acts only on a surface whose planet is set and is not Nauvis: a surface
+-- with no planet (a scenario's or a team mod's game surface, a lobby, a platform) keeps the Earth keys
+-- it was made with, which is how a PvP mod's copy of Nauvis plays on the Earth map. It also leaves a
+-- surface that holds a generated chunk alone, so the configuration-change sweep never cuts a seam into
+-- terrain a world already has (a team mod ties its surface to a planet copy after creating it).
+-- Returns the number of keys removed.
 function M.surface_guard(surface)
   if not (surface and surface.valid) or surface.name == "nauvis" then
     return 0
+  end
+  if not (surface.planet and surface.planet.name ~= "nauvis") then
+    return 0
+  end
+  for chunk in surface.get_chunks() do
+    if surface.is_chunk_generated({chunk.x, chunk.y}) then
+      return 0
+    end
   end
   local home = nauvis()
   if not (home and M.kind(home)) then
